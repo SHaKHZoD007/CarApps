@@ -18,8 +18,9 @@ button{min-height:56px;margin:5px;padding:0 24px;border:0;border-radius:14px;bac
 button[aria-pressed=true]{background:#d9713a;color:#1b0f08}
 #count{margin:22px 0 12px;color:#b4b8c0;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.app{display:block;min-height:128px;padding:18px 22px;border-radius:16px;background:#22262d}
+.app{display:flex;align-items:center;min-height:128px;padding:18px 20px;border-radius:16px;background:#22262d}
 .app:active,.back:active,.more a:active{background:#323843}
+.app img{width:72px;height:72px;margin-right:18px;border-radius:16px;flex:none}
 .app b{display:block;font-size:24px;line-height:1.2}
 .app span{display:block;margin-top:4px;font-size:18px;color:#c3c7ce}
 .app i{display:block;margin-top:8px;font-size:17px;font-style:normal;color:#ee9160}
@@ -74,8 +75,8 @@ var APPS=[
 ["Puzzles","Games","Collection of small puzzles","f","name.boyle.chris.sgtpuzzles","головоломки игра"],
 ["Open Sudoku","Games","Sudoku","f","org.moire.opensudoku","судоку игра"],
 ["Baby Dots","Games","For small children","f","com.serwylo.babydots","дети игра"],
-["Telegram","Chat","Messages and calls","https://telegram.org/android","","телеграм"],
-["WhatsApp","Chat","Messages and calls","https://www.whatsapp.com/android","","ватсап вацап"],
+["Telegram","Chat","Messages and calls","https://telegram.org/android","tg","телеграм"],
+["WhatsApp","Chat","Messages and calls","https://www.whatsapp.com/android","wa","ватсап вацап"],
 ["VK","Chat","Social network","r","com.vkontakte.android","вконтакте вк"],
 ["OK","Chat","Social network","r","ru.ok.android","одноклассники"],
 ["MAX","Chat","Messages and calls","r","ru.oneme.app","макс"],
@@ -110,7 +111,8 @@ function draw(){
     if(cat!=="All"&&a[1]!==cat)return;
     if(!words.every(function(w){return text.indexOf(w)>-1}))return;
     var c=el("a");c.className="app";c.href=link(a);
-    c.appendChild(el("b",a[0]));c.appendChild(el("span",a[2]));c.appendChild(el("i",source(a)));
+    var im=el("img"),d=el("div");im.src="icons/"+a[4]+".png";im.alt="";im.width=im.height=72;c.appendChild(im);
+    d.appendChild(el("b",a[0]));d.appendChild(el("span",a[2]));d.appendChild(el("i",source(a)));c.appendChild(d);
     list.appendChild(c);n++;
   });
   $("count").textContent=n===0?"No apps found here":n===1?"1 app":n+" apps";
