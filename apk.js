@@ -9,6 +9,7 @@ var APK={
  "org.schabi.newpipe": "https://f-droid.org/repo/org.schabi.newpipe_1017.apk",
  "com.github.libretube": "https://f-droid.org/repo/com.github.libretube_72.apk",
  "com.github.andreyasadchy.xtra": "https://f-droid.org/repo/com.github.andreyasadchy.xtra_367.apk",
+ "us.spotco.maps": "https://f-droid.org/repo/us.spotco.maps_50.apk",
  "app.organicmaps": "https://f-droid.org/repo/app.organicmaps_26122301.apk",
  "net.osmand.plus": "https://f-droid.org/repo/net.osmand.plus_541103.apk",
  "org.supertuxkart.stk": "https://f-droid.org/repo/org.supertuxkart.stk_312.apk",
