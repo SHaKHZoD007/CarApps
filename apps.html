@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#14161a"><title>All apps</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#14161a;color:#f4f1ec;font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:20px;line-height:1.35}
+main{max-width:1240px;margin:0 auto;padding:32px 32px 48px}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;margin-bottom:20px}
+h1{font-size:36px;margin:0}
+.back{display:flex;align-items:center;min-height:56px;padding:0 24px;margin-right:22px;border-radius:14px;background:#22262d;font-size:20px;font-weight:600}
+input{width:100%;height:76px;padding:0 24px;border:2px solid #4a515d;border-radius:16px;background:#1b1e24;color:#f4f1ec;font:inherit;font-size:26px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#a3a8b2}
+input:focus{outline:none;border-color:#ee9160}
+.chips{display:flex;flex-wrap:wrap;margin:16px -5px 0}
+button{min-height:56px;margin:5px;padding:0 24px;border:0;border-radius:14px;background:#22262d;color:#f4f1ec;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:#d9713a;color:#1b0f08}
+#count{margin:22px 0 12px;color:#b4b8c0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.app{display:block;min-height:128px;padding:18px 22px;border-radius:16px;background:#22262d}
+.app:active,.back:active,.more a:active{background:#323843}
+.app b{display:block;font-size:24px;line-height:1.2}
+.app span{display:block;margin-top:4px;font-size:18px;color:#c3c7ce}
+.app i{display:block;margin-top:8px;font-size:17px;font-style:normal;color:#ee9160}
+.more{margin-top:32px}
+.more p{margin:0 0 12px;font-size:22px;overflow-wrap:anywhere}
+.more a{display:inline-flex;align-items:center;min-height:64px;margin:0 10px 10px 0;padding:0 26px;border-radius:14px;background:#22262d;font-weight:600}
+a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){main{padding:20px 16px 36px}h1{font-size:30px}.grid{grid-template-columns:1fr}.app{min-height:0}input{height:64px;font-size:22px}button{padding:0 18px}.more a{width:100%}}
+</style></head><body><main>
+<div class="top"><a class="back" href="./">Back</a><h1>All apps</h1></div>
+<input id="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
+<div class="chips" id="chips"></div>
+<p id="count" role="status"></p>
+<div class="grid" id="list"></div>
+<div class="more" id="more" hidden><p id="moreText"></p>
+<a id="sr">RuStore</a><a id="sm">APKMirror</a><a id="sf">F-Droid</a></div>
+</main>
+<script>
+// name, category, description, source (r = RuStore, f = F-Droid, otherwise a full link), app id, extra search words
+var APPS=[
+["Yandex Music","Music","Songs and podcasts","r","ru.yandex.music","яндекс музыка"],
+["VK Music","Music","Songs and podcasts","r","com.uma.musicvk","вк музыка"],
+["Zvuk","Music","Songs and audiobooks","r","com.zvooq.openplay","звук сберзвук"],
+["AntennaPod","Music","Podcasts","f","de.danoeh.antennapod","подкасты"],
+["Auxio","Music","Plays your own music files","f","org.oxycblt.auxio","музыка mp3"],
+["Retro Music","Music","Plays your own music files","f","code.name.monkey.retromusic","музыка mp3"],
+["Kinopoisk","Video","Films and series","r","ru.kinopoisk","кинопоиск кино фильмы"],
+["Ivi","Video","Films and series","r","ru.ivi.client","иви кино фильмы"],
+["Okko","Video","Films, sport and TV","r","ru.more.play","окко кино фильмы спорт"],
+["KION","Video","Films, series and TV","r","ru.mts.mtstv","кион мтс кино"],
+["START","Video","Films and series","r","ru.start.androidmobile","старт кино"],
+["Rutube","Video","Online video","r","ru.rutube.app","рутуб видео"],
+["VK Video","Video","Online video","r","com.vk.vkvideo","вк видео"],
+["VLC","Video","Films and music from USB","f","org.videolan.vlc","плеер видео usb"],
+["mpv","Video","Light video player","f","is.xyz.mpv","плеер видео"],
+["Kodi","Video","Media centre","f","org.xbmc.kodi","коди медиа"],
+["Jellyfin","Video","Your own media server","f","org.jellyfin.mobile","медиа"],
+["NewPipe","Video","Watch YouTube videos","f","org.schabi.newpipe","ютуб youtube"],
+["LibreTube","Video","Watch YouTube videos","f","com.github.libretube","ютуб youtube"],
+["Xtra","Video","Watch Twitch streams","f","com.github.andreyasadchy.xtra","твич twitch"],
+["Yandex Navigator","Maps","Navigation and traffic","r","ru.yandex.yandexnavi","яндекс навигатор карта"],
+["Yandex Maps","Maps","Maps and navigation","r","ru.yandex.yandexmaps","яндекс карты"],
+["2GIS","Maps","Maps that work offline","r","ru.dublgis.dgismobile","2гис дубльгис карта"],
+["Yandex Fuel","Maps","Petrol stations","r","ru.yandex.mobile.gasstations","яндекс заправки азс бензин"],
+["Organic Maps","Maps","Offline maps","f","app.organicmaps","карта офлайн"],
+["OsmAnd","Maps","Offline maps, many options","f","net.osmand.plus","карта офлайн"],
+["SuperTuxKart","Games","Kart racing","f","org.supertuxkart.stk","гонки игра"],
+["Luanti","Games","Block building","f","net.minetest.minetest","майнкрафт minecraft minetest игра"],
+["PPSSPP","Games","PSP emulator","f","org.ppsspp.ppsspp","эмулятор игра"],
+["RetroArch","Games","Emulator for old consoles","f","com.retroarch","эмулятор игра"],
+["Puzzles","Games","Collection of small puzzles","f","name.boyle.chris.sgtpuzzles","головоломки игра"],
+["Open Sudoku","Games","Sudoku","f","org.moire.opensudoku","судоку игра"],
+["Baby Dots","Games","For small children","f","com.serwylo.babydots","дети игра"],
+["Telegram","Chat","Messages and calls","https://telegram.org/android","","телеграм"],
+["WhatsApp","Chat","Messages and calls","https://www.whatsapp.com/android","","ватсап вацап"],
+["VK","Chat","Social network","r","com.vkontakte.android","вконтакте вк"],
+["OK","Chat","Social network","r","ru.ok.android","одноклассники"],
+["MAX","Chat","Messages and calls","r","ru.oneme.app","макс"],
+["Aurora Store","Tools","Free apps from Google Play","f","com.aurora.store","google play гугл магазин"],
+["Droid-ify","Tools","Simple F-Droid store","f","com.looker.droidify","магазин"],
+["Yandex Browser","Tools","Web browser","r","com.yandex.browser","яндекс браузер"],
+["Fennec","Tools","Web browser based on Firefox","f","org.mozilla.fennec_fdroid","браузер firefox"],
+["HeliBoard","Tools","Keyboard with many languages","f","helium314.keyboard","клавиатура"],
+["Material Files","Tools","File manager","f","me.zhanghai.android.files","файлы менеджер"],
+["Fossify Files","Tools","File manager","f","org.fossify.filemanager","файлы менеджер"],
+["Fossify Gallery","Tools","Photos and videos","f","org.fossify.gallery","галерея фото"],
+["LocalSend","Tools","Send files from your phone","f","org.localsend.localsend_app","передача файлов"],
+["Yandex Disk","Tools","Cloud storage","r","ru.yandex.disk","яндекс диск облако"],
+["Yandex Weather","Tools","Weather forecast","r","ru.yandex.weatherplugin","яндекс погода"],
+["Breezy Weather","Tools","Weather forecast","f","org.breezyweather","погода"],
+["Clock You","Tools","Clock, alarm and timer","f","com.bnyro.clock","часы будильник"],
+["Sky Map","Tools","Names the stars above you","f","com.google.android.stardroid","звезды небо"],
+["Litres","Books","Books and audiobooks","r","ru.litres.android","литрес книги"],
+["Librera","Books","Reads PDF and e-books","f","com.foobnix.pro.pdf.reader","книги читать"],
+["KOReader","Books","Reads PDF and e-books","f","org.koreader.launcher.fdroid","книги читать"]
+];
+var CATS=["All","Music","Video","Maps","Games","Chat","Books","Tools"],cat="All";
+function $(i){return document.getElementById(i)}
+function el(t,s){var e=document.createElement(t);if(s)e.textContent=s;return e}
+function link(a){return a[3]==="r"?"https://www.rustore.ru/catalog/app/"+a[4]:a[3]==="f"?"https://f-droid.org/en/packages/"+a[4]+"/":a[3]}
+function source(a){return a[3]==="r"?"RuStore":a[3]==="f"?"F-Droid":"Official site"}
+function draw(){
+  var raw=$("q").value.trim(),words=raw.toLowerCase().split(/\s+/),n=0,list=$("list");
+  list.textContent="";
+  APPS.forEach(function(a){
+    var text=(a[0]+" "+a[1]+" "+a[2]+" "+a[5]).toLowerCase();
+    if(cat!=="All"&&a[1]!==cat)return;
+    if(!words.every(function(w){return text.indexOf(w)>-1}))return;
+    var c=el("a");c.className="app";c.href=link(a);
+    c.appendChild(el("b",a[0]));c.appendChild(el("span",a[2]));c.appendChild(el("i",source(a)));
+    list.appendChild(c);n++;
+  });
+  $("count").textContent=n===0?"No apps found here":n===1?"1 app":n+" apps";
+  $("more").hidden=!raw;
+  if(raw){var q=encodeURIComponent(raw);
+    $("moreText").textContent="Search for \u201c"+raw+"\u201d on another site";
+    $("sr").href="https://www.rustore.ru/catalog/search?query="+q;
+    $("sm").href="https://www.apkmirror.com/?post_type=app_release&searchtype=app&s="+q;
+    $("sf").href="https://search.f-droid.org/?q="+q;}
+}
+CATS.forEach(function(c){
+  var b=el("button",c);b.type="button";b.setAttribute("aria-pressed",c===cat);
+  b.onclick=function(){cat=c;var all=$("chips").children;for(var i=0;i<all.length;i++)all[i].setAttribute("aria-pressed",all[i]===b);draw()};
+  $("chips").appendChild(b);
+});
+$("q").oninput=draw;draw();
+</script></body></html>
