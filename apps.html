@@ -43,21 +43,21 @@ a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <div id="tip" role="status" hidden></div>
 <script src="apk.js"></script>
 <script>
-// name, category, description, source (f = direct F-Droid file from apk.js, x and a = Aurora Store in the car, x also has a file for a computer, a is hidden there, otherwise a full link), app id, extra search words
+// name, category, description, source (f = direct F-Droid file from apk.js, a = Aurora Store in the car and hidden on a computer, otherwise a full link), app id, extra search words
 var APPS=[
-["Yandex Music","Music","Songs and podcasts","x","ru.yandex.music","яндекс музыка"],
-["Spotify","Music","Songs and podcasts","x","com.spotify.music","спотифай"],
-["VK Music","Music","Songs and podcasts","x","com.uma.musicvk","вк музыка"],
+["Yandex Music","Music","Songs and podcasts","https://yandex-music.en.uptodown.com/android/download","ru.yandex.music","яндекс музыка"],
+["Spotify","Music","Songs and podcasts","https://spotify.en.uptodown.com/android/download","com.spotify.music","спотифай"],
+["VK Music","Music","Songs and podcasts","a","com.uma.musicvk","вк музыка"],
 ["Zvuk","Music","Songs and audiobooks","https://d.apkpure.com/b/APK/com.zvooq.openplay?version=latest","com.zvooq.openplay","звук сберзвук"],
 ["AntennaPod","Music","Podcasts","f","de.danoeh.antennapod","подкасты"],
 ["Auxio","Music","Plays your own music files","f","org.oxycblt.auxio","музыка mp3"],
 ["Retro Music","Music","Plays your own music files","f","code.name.monkey.retromusic","музыка mp3"],
-["Kinopoisk","Video","Films and series","x","ru.kinopoisk","кинопоиск кино фильмы"],
+["Kinopoisk","Video","Films and series","https://kinopoisk.en.uptodown.com/android/download","ru.kinopoisk","кинопоиск кино фильмы"],
 ["Ivi","Video","Films and series","a","ru.ivi.client","иви кино фильмы"],
 ["Okko","Video","Films, sport and TV","a","ru.more.play","окко кино фильмы спорт"],
 ["KION","Video","Films, series and TV","a","ru.mts.mtstv","кион мтс кино"],
-["START","Video","Films and series","x","ru.start.androidmobile","старт кино"],
-["VK Video","Video","Online video","x","com.vk.vkvideo","вк видео"],
+["START","Video","Films and series","a","ru.start.androidmobile","старт кино"],
+["VK Video","Video","Online video","https://vk-video.en.uptodown.com/android/download","com.vk.vkvideo","вк видео"],
 ["VLC","Video","Films and music from USB","f","org.videolan.vlc","плеер видео usb"],
 ["mpv","Video","Light video player","f","is.xyz.mpv","плеер видео"],
 ["Kodi","Video","Media centre","f","org.xbmc.kodi","коди медиа"],
@@ -67,7 +67,7 @@ var APPS=[
 ["Xtra","Video","Watch Twitch streams","f","com.github.andreyasadchy.xtra","твич twitch"],
 ["Google Maps","Maps","Full app, may need Google services","https://d.apkpure.com/b/APK/com.google.android.apps.maps?version=latest","com.google.android.apps.maps","гугл карты"],
 ["Google Maps Lite","Maps","Works without Google services","f","us.spotco.maps","гугл карты gmaps"],
-["Yandex Maps","Maps","Maps and navigation","x","ru.yandex.yandexmaps","яндекс карты"],
+["Yandex Maps","Maps","Maps and navigation","https://yandex-maps.en.uptodown.com/android/download","ru.yandex.yandexmaps","яндекс карты"],
 ["2GIS","Maps","Maps that work offline","https://d.apkpure.com/b/APK/ru.dublgis.dgismobile?version=latest","ru.dublgis.dgismobile","2гис дубльгис карта"],
 ["Yandex Fuel","Maps","Petrol stations","https://d.apkpure.com/b/APK/ru.yandex.mobile.gasstations?version=latest","ru.yandex.mobile.gasstations","яндекс заправки азс бензин"],
 ["Organic Maps","Maps","Offline maps","f","app.organicmaps","карта офлайн"],
@@ -81,8 +81,8 @@ var APPS=[
 ["Baby Dots","Games","For small children","f","com.serwylo.babydots","дети игра"],
 ["Telegram","Chat","Messages and calls","https://telegram.org/dl/android/apk","tg","телеграм"],
 ["WhatsApp","Chat","Messages and calls","https://www.whatsapp.com/android/current/WhatsApp.apk","wa","ватсап вацап"],
-["VK","Chat","Social network","x","com.vkontakte.android","вконтакте вк"],
-["OK","Chat","Social network","x","ru.ok.android","одноклассники"],
+["VK","Chat","Social network","https://vk.en.uptodown.com/android/download","com.vkontakte.android","вконтакте вк"],
+["OK","Chat","Social network","https://ok-ru.en.uptodown.com/android/download","ru.ok.android","одноклассники"],
 ["MAX","Chat","Messages and calls","a","ru.oneme.app","макс"],
 ["Aurora Store","Tools","Free apps from Google Play","f","com.aurora.store","google play гугл магазин"],
 ["Droid-ify","Tools","Simple F-Droid store","f","com.looker.droidify","магазин"],
@@ -92,7 +92,7 @@ var APPS=[
 ["Fossify Files","Tools","File manager","f","org.fossify.filemanager","файлы менеджер"],
 ["Fossify Gallery","Tools","Photos and videos","f","org.fossify.gallery","галерея фото"],
 ["LocalSend","Tools","Send files from your phone","f","org.localsend.localsend_app","передача файлов"],
-["Yandex Disk","Tools","Cloud storage","x","ru.yandex.disk","яндекс диск облако"],
+["Yandex Disk","Tools","Cloud storage","a","ru.yandex.disk","яндекс диск облако"],
 ["Yandex Weather","Tools","Weather forecast","https://d.apkpure.com/b/APK/ru.yandex.weatherplugin?version=latest","ru.yandex.weatherplugin","яндекс погода"],
 ["Breezy Weather","Tools","Weather forecast","f","org.breezyweather","погода"],
 ["Clock You","Tools","Clock, alarm and timer","f","com.bnyro.clock","часы будильник"],
@@ -105,15 +105,14 @@ var CATS=["All","Music","Video","Maps","Games","Chat","Books","Tools"],cat="All"
 function $(i){return document.getElementById(i)}
 function el(t,s){var e=document.createElement(t);if(s)e.textContent=s;return e}
 var PC=/Windows|Macintosh|iPhone|iPad/.test(navigator.userAgent),timer;
-function store(a){return a[3]==="x"||a[3]==="a"}
+function store(a){return a[3]==="a"}
 // In the car: open the app's own page in Aurora. If Aurora is missing, the browser downloads Aurora instead.
 function link(a){
   if(a[3]==="f")return APK[a[4]];
   if(!store(a))return a[3];
-  if(!PC)return"intent://details?id="+a[4]+"#Intent;scheme=market;package=com.aurora.store;S.browser_fallback_url="+encodeURIComponent(APK["com.aurora.store"])+";end";
-  return a[3]==="x"?"https://d.apkpure.com/b/XAPK/"+a[4]+"?version=latest":"";
+  return"intent://details?id="+a[4]+"#Intent;scheme=market;package=com.aurora.store;S.browser_fallback_url="+encodeURIComponent(APK["com.aurora.store"])+";end";
 }
-function source(a){return store(a)?(PC?"Downloads now":"Install with Aurora"):"Downloads now"}
+function source(a){return store(a)?"Install with Aurora":/uptodown/.test(a[3])?"Opens APK page":"Downloads now"}
 function tip(t){clearTimeout(timer);$("tip").textContent=t;$("tip").hidden=false;timer=setTimeout(function(){$("tip").hidden=true},9000)}
 function tapped(a){
   setTimeout(function(){if(!document.hidden)tip("Nothing opened? Install Aurora Store first, then tap "+a[0]+" again.")},2000);
