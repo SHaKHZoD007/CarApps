@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download test</title>
+<style>body{margin:0;padding:28px 40px;background:#14161a;color:#f4f1ec;font:22px/1.4 sans-serif}h1{margin:0 0 6px;font-size:34px}p{margin:0 0 18px;color:#c3c7ce}
+a,button{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:22px 26px;border:0;border-radius:16px;background:#d9713a;color:#1b0f08;font:bold 26px sans-serif;text-align:left;text-decoration:none}
+#out{padding:20px 24px;border-radius:16px;background:#22272e;white-space:pre-wrap;word-break:break-word;font-size:20px}</style></head><body>
+<h1>Download test</h1><p>Aurora Store. Tap 1, wait 15 seconds. If nothing happens, tap 2, then 3, then 4.</p>
+<a href="apk/aurora.apk">1. Normal download</a>
+<a href="apk/aurora.apk" target="_blank">2. Open in a new tab</a>
+<a href="apk/aurora.apk" download="aurora.apk">3. Save as a file</a>
+<button id="b" type="button">4. Download with progress</button>
+<div id="out"></div>
+<script>
+var o=document.getElementById("out"),info="Browser: "+navigator.userAgent;
+function say(t){o.textContent=t+"\n\n"+info}
+say("Nothing tapped yet.");
+[].forEach.call(document.querySelectorAll("a"),function(a){a.addEventListener("click",function(){say("Tapped: "+a.textContent+"\nIf no download appears, this method does not work here.")})});
+document.getElementById("b").onclick=function(){
+  var x=new XMLHttpRequest();say("Starting...");
+  x.open("GET","apk/aurora.apk");x.responseType="blob";
+  x.onprogress=function(e){say("Downloading: "+(e.loaded/1048576).toFixed(1)+" MB"+(e.lengthComputable?" of "+(e.total/1048576).toFixed(1):""))};
+  x.onerror=function(){say("Network error. The file could not be downloaded.")};
+  x.onload=function(){
+    if(x.status!==200){say("Server answered "+x.status);return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x.response],{type:"application/vnd.android.package-archive"}));a.download="aurora.apk";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    say("Internet works: the whole file arrived. If no Install screen or file appeared, this browser blocks saving files.");
+  };
+  x.send();
+};
+</script></body></html>
