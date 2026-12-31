@@ -1,62 +1,109 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(screen.width>1700)document.querySelector("meta[name=viewport]").content="width="+Math.round(screen.width/(screen.width>2200?1.7:1.3))</script>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1630"><title>Car screen</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#08090a"><title>Car screen</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css"></head><body>
-<nav id="rail" aria-label="Main">
-<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-<a href="#radio"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.500" r="2.500"/><path d="M15 13h2M15 16h2"/></svg>Radio</a>
-<a href="#games"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l.6 4a2.500 2.500 0 0 1-4.600 1.500L15.500 15h-7L7 17.500A2.500 2.500 0 0 1 2.400 16L3 12a4 4 0 0 1 4-4zM8 10.500v3M6.500 12h3M16 12h.01"/></svg>Games</a>
-<a href="#drive"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></svg>Trip</a>
-<a href="#relax"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Relax</a>
-<a href="#car"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.500-1L8 6h8l2.500 5 2.500 1v4zM6 16v2M18 16v2M6 11h12"/></svg>My car</a>
-<a href="#pc"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg>PC</a>
-<a class="down" href="apps.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Downloads</a>
+<nav id="dock" aria-label="Main">
+<a href="#home"><i class="g g-home"></i><span>Home</span></a>
+<a href="#radio"><i class="g g-globe"></i><span>Radio</span></a>
+<a href="#relax"><i class="g g-leaf"></i><span>Relax</span></a>
+<a href="#games"><i class="g g-games"></i><span>Games</span></a>
+<a href="#car"><i class="g g-car"></i><span>My car</span></a>
+<a href="#pc"><i class="g g-pc"></i><span>PC</span></a>
+<a class="last" href="apps.html"><i class="g g-down"></i><span>Downloads</span></a>
 </nav>
 <main id="main">
 
-<div id="v-home" hidden>
- <div id="hero"><canvas id="sky" aria-hidden="true"></canvas>
-  <div id="now"><div id="clock">00:00</div><div id="date"></div></div>
-  <button id="weather" type="button"><span id="wicon"></span><span><span id="temp">Weather</span><span id="wtext">Loading</span></span></button></div>
+<section id="v-home" class="page" hidden>
  <div class="home">
-  <div id="tuner"><button class="play" type="button" data-toggle aria-label="Play radio"></button><div><div id="tname"></div><p class="sub" id="tstate"></p></div><div id="presets"></div></div>
-  <div class="links" id="links"></div>
-  <div class="split"><div class="mini" id="mini"></div>
-   <div id="money"><label aria-label="Dollars"><b>$</b><input id="usd" type="number" inputmode="decimal" min="0" value="1"></label><div><div id="sum"></div><p class="sub" id="rate">Loading today's rate</p></div></div></div>
- </div></div>
+  <div class="photo" id="photo">
+   <div class="wall" id="wallA"></div><div class="wall" id="wallB"></div>
+   <div class="now"><div id="clock">0:00</div><div id="date"></div></div>
+   <button id="weather" type="button" aria-label="Weather for the next days"><i class="g" id="wicon"></i><span id="temp"></span><span class="wt"><b id="wtext">Weather</b><small id="wcity"></small></span></button>
+  </div>
+  <div class="slot" id="slot-home"></div>
+  <div class="panel apps"><h2>Apps</h2><div class="tiles" id="links"></div></div>
+  <div class="panel days" id="days" aria-label="Weather for the next days"></div>
+  <div class="panel money"><h2>Dollar to soʻm</h2>
+   <label class="usd"><span>$</span><input id="usd" type="number" inputmode="decimal" min="0" value="100" aria-label="Dollars"></label>
+   <div id="sum"></div><p class="sub" id="rate">Loading today's rate</p></div>
+ </div>
+</section>
 
-<div id="v-radio" class="view" hidden><header><h1>Radio</h1><p>Live stations. The music keeps playing on every page of this menu, except Downloads.</p></header>
- <section id="favs" hidden><h2>Your stations</h2><div class="stations"></div></section><div id="stations"></div>
- <section><h2>Find a station</h2><form class="find"><input type="search" id="q" placeholder="Station name" aria-label="Station name"><button class="btn go" type="submit">Search</button></form><p id="found" role="status"></p><div class="stations" id="results"></div></section></div>
+<section id="v-radio" class="page" hidden>
+ <div class="radio">
+  <div class="panel globe" id="globe">
+   <div id="earth"></div><div class="aim" aria-hidden="true"></div>
+   <div class="place"><b id="pname">Radio</b><small id="psub">Stations from around the world</small></div>
+   <div class="zoom"><button class="rnd" type="button" id="zin" aria-label="Closer"><i class="g g-plus"></i></button><button class="rnd" type="button" id="zout" aria-label="Further"><i class="g g-minus"></i></button></div>
+   <div class="jump" id="jump"></div>
+  </div>
+  <div class="panel side">
+   <form class="find" id="find"><i class="g g-search"></i><input type="search" id="q" placeholder="Search stations" aria-label="Search stations" autocomplete="off"><button type="button" class="rnd flat" id="qx" aria-label="Clear search" hidden><i class="g g-x"></i></button></form>
+   <div class="seg" id="tabs"><button type="button" data-tab="near">Nearby</button><button type="button" data-tab="fav">Saved</button><button type="button" data-tab="top">Popular</button></div>
+   <p class="hint" id="lhint" role="status"></p>
+   <div class="list" id="list"></div>
+   <div class="slot" id="slot-radio"></div>
+  </div>
+ </div>
+</section>
 
-<div id="v-games" class="view" hidden><header><h1>Games</h1><p>Only while parked. They run right here, with nothing to install.</p></header>
- <section><div class="games" id="glist"></div></section><section><h2>For children</h2><div class="games" id="klist"></div></section></div>
-
-<div id="v-drive" class="view" hidden><header><h1>Trip</h1></header>
- <div class="gauge"><div><div id="speed">0</div><p>km/h by GPS</p></div><div><dl><div><dt>Distance</dt><dd id="dist">0.0 km</dd></div><div><dt>Time</dt><dd id="time">0:00</dd></div><div><dt>Heading</dt><dd id="head">–</dd></div><div><dt>Altitude</dt><dd id="alt">–</dd></div><div><dt>Top speed</dt><dd id="top">0 km/h</dd></div><div><dt>Average</dt><dd id="avg">0 km/h</dd></div></dl>
- <div class="btns" style="margin-top:28px"><button class="btn go" id="gps" type="button">Start trip</button><button class="btn" id="zero" type="button">Reset</button></div></div></div>
- <p class="msg" id="gmsg" role="status" hidden></p>
- <section><h2>Find nearby</h2><div class="near" id="near"></div></section>
- <section><h2>Fuel cost</h2><div class="calc"><label><span>Distance, km</span><input id="fkm" type="number" inputmode="decimal" min="0"></label><label><span>Litres per 100 km</span><input id="fl" type="number" inputmode="decimal" min="0" step="0.1"></label><label><span>Price per litre, soʻm</span><input id="fp" type="number" inputmode="numeric" min="0"></label><div><span class="sub">This trip takes</span><output id="fsum"></output><span class="sub" id="fhint"></span></div></div></section></div>
-
-<div id="v-relax" class="view" hidden><header><h1>Relax</h1><p>For charging stops and waiting. Pick a sound and lean back.</p></header>
+<section id="v-relax" class="page scroll" hidden>
+ <header><h1>Relax</h1><p>Pick a place. The video and its sound play until you stop them.</p></header>
  <div class="scenes" id="scenes"></div>
- <div id="rest"><h3>Stop after</h3><div class="btns" id="timer"><button class="btn" type="button" data-min="0">Never</button><button class="btn" type="button" data-min="15">15 min</button><button class="btn" type="button" data-min="30">30 min</button><button class="btn" type="button" data-min="60">1 hour</button></div></div></div>
+</section>
 
-<div id="v-car" class="view" hidden><header><h1>My car</h1></header>
- <section><h2>Service diary</h2><p class="sub" style="margin-bottom:8px">Saved only in this browser. Nobody else can see it.</p><div class="jobs" id="jobs"></div><label style="margin-top:24px"><span>Notes</span><textarea id="notes" placeholder="Tyre pressure, shop phone number, parking spot"></textarea></label></section>
- <section><h2>Warning lights</h2><p class="sub" style="margin-bottom:8px">Red means stop safely now. Orange means check it soon. Green and blue only show that something is on.</p><div class="lights" id="lights"></div></section>
- <section><h2>If the screen freezes</h2><p style="max-width:66ch">Park and shift to P. Hold the two outermost steering wheel buttons together until the screens go dark, then let go and wait for the restart.</p></section>
- <section><h2>Emergency in Uzbekistan</h2><div class="btns sos"><a class="btn" href="tel:103"><b>103</b>Ambulance</a><a class="btn" href="tel:102"><b>102</b>Police</a><a class="btn" href="tel:101"><b>101</b>Fire</a></div></section></div>
+<section id="v-games" class="page scroll" hidden>
+ <header><h1>Games</h1><p>For when you are parked. Each game opens on its own site.</p></header>
+ <a class="feature" id="feature"></a>
+ <div class="covers" id="covers"></div>
+ <h2 class="h">More games</h2>
+ <div class="covers wide" id="portals"></div>
+</section>
 
-<div id="v-pc" class="view" hidden><header><h1>Your PC in the car</h1><p>See and control your Windows computer on this screen, or play its games. Only while parked.</p></header>
- <div class="way"><img src="icons/com.carriez.flutter_hbb.png" alt=""><div><h2>RustDesk</h2><p class="sub">Free remote control. Opens in this browser, nothing to install in the car.</p><ol><li>On the PC, install RustDesk from rustdesk.com and leave it open.</li><li>Write down the ID it shows, and set a permanent password in its security settings.</li><li>Here, open RustDesk and type the ID and password.</li></ol><div class="btns"><a class="btn go" href="https://rustdesk.com/web/">Open RustDesk</a><a class="btn" href="apps.html#com.carriez.flutter_hbb">Get the app</a></div></div></div>
- <div class="way"><img src="icons/com.limelight.png" alt=""><div><h2>Moonlight</h2><p class="sub">Plays your own PC's games here. Needs the app, a gamepad and fast internet.</p><ol><li>On the PC, install Sunshine, the free program that sends the picture.</li><li>In the car, install Moonlight.</li><li>Open Moonlight, choose the PC and type its PIN into Sunshine.</li></ol><div class="btns"><a class="btn go" href="apps.html#com.limelight">Get Moonlight</a></div></div></div>
- <div class="way"><img src="icons/gfn.png" alt=""><div><h2>GeForce NOW</h2><p class="sub">Big games from the internet, with no PC. Paid, sold in Uzbekistan through GFN.AM.</p><ol><li>Check the plans and make an account on GFN.AM.</li><li>Try it on your phone first. This car's browser may be too old for it.</li></ol><div class="btns"><a class="btn go" href="https://gfn.am/">Open GFN.AM</a></div></div></div></div>
+<section id="v-car" class="page" hidden>
+ <div class="split">
+  <div class="panel menu"><h1>My car</h1><div class="tabs" id="cartabs"><button type="button" data-t="diary">Service diary</button><button type="button" data-t="lights">Warning lights</button><button type="button" data-t="froze">Screen froze</button><button type="button" data-t="sos">Emergency</button></div></div>
+  <div class="panel body" id="carbody">
+   <div data-p="diary"><h2>Service diary</h2><p class="sub">Saved only in this browser. Nobody else can see it.</p><div class="jobs" id="jobs"></div>
+    <label class="field"><span>Notes</span><textarea id="notes" placeholder="Tyre pressure, shop phone number, parking spot"></textarea></label></div>
+   <div data-p="lights" hidden><h2>Warning lights</h2><p class="sub">Red means stop safely now. Orange means check it soon. Green only shows that something is on.</p><div class="lights" id="lights"></div></div>
+   <div data-p="froze" hidden><h2>If the screen freezes</h2><ol class="steps"><li>Park and shift to P.</li><li>Hold the two outermost steering wheel buttons together until the screens go dark.</li><li>Let go and wait for the restart.</li></ol></div>
+   <div data-p="sos" hidden><h2>Emergency in Uzbekistan</h2><p class="sub">Tap a number to call from a phone. In the car, dial it on your phone.</p><div class="sos"><a href="tel:103"><b>103</b><span>Ambulance</span></a><a href="tel:102"><b>102</b><span>Police</span></a><a href="tel:101"><b>101</b><span>Fire</span></a></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="v-pc" class="page" hidden>
+ <div class="split">
+  <div class="panel menu"><h1>PC</h1><div class="tabs" id="pctabs"><button type="button" data-t="rust">RustDesk</button><button type="button" data-t="moon">Moonlight</button><button type="button" data-t="gfn">GeForce NOW</button></div><p class="sub foot">Use your computer on this screen. Only while parked.</p></div>
+  <div class="panel body" id="pcbody">
+   <div data-p="rust"><div class="way"><img src="icons/com.carriez.flutter_hbb.png" alt="" width="88" height="88"><div><h2>RustDesk</h2><p class="sub">See and control your Windows PC. Free. Opens in this browser, nothing to install in the car.</p></div></div>
+    <ol class="steps"><li>On the PC, install RustDesk from rustdesk.com and leave it open.</li><li>Write down the ID it shows, and set a permanent password in its security settings.</li><li>Here, open RustDesk and type the ID and password.</li></ol>
+    <div class="btns"><a class="btn pri" href="https://rustdesk.com/web/">Open RustDesk</a><a class="btn" href="apps.html#com.carriez.flutter_hbb">Get the app</a></div></div>
+   <div data-p="moon" hidden><div class="way"><img src="icons/com.limelight.png" alt="" width="88" height="88"><div><h2>Moonlight</h2><p class="sub">Plays your own PC's games here. Needs the app, a gamepad and fast internet.</p></div></div>
+    <ol class="steps"><li>On the PC, install Sunshine, the free program that sends the picture.</li><li>In the car, install Moonlight.</li><li>Open Moonlight, choose the PC and type its PIN into Sunshine.</li></ol>
+    <div class="btns"><a class="btn pri" href="apps.html#com.limelight">Get Moonlight</a></div></div>
+   <div data-p="gfn" hidden><div class="way"><img src="icons/gfn.png" alt="" width="88" height="88"><div><h2>GeForce NOW</h2><p class="sub">Big games from the internet, with no PC. Paid, sold in Uzbekistan through GFN.AM.</p></div></div>
+    <ol class="steps"><li>Check the plans and make an account on GFN.AM.</li><li>Try it on your phone first. This car's browser may be too old for it.</li></ol>
+    <div class="btns"><a class="btn pri" href="https://gfn.am/">Open GFN.AM</a></div></div>
+  </div>
+ </div>
+</section>
 </main>
 
-<div id="bar" hidden><button class="play" type="button" data-toggle aria-label="Stop"></button><div role="status"><b id="bname"></b><span id="bstate"></span></div><button class="btn" id="next" type="button">Next</button></div>
-<div id="stage" hidden><header><button class="btn" type="button" id="leave"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><h2 id="gname"></h2><button class="play" type="button" id="quiet" data-toggle hidden></button></header></div>
-<div id="shade" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="btitle" tabindex="-1"><header><h2 id="btitle">Weather</h2><button class="btn" type="button" id="shut">Close</button></header><div class="days" id="days"></div><label><span>City</span><select id="city"></select></label></div></div>
-<script src="art.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>
+<div id="np" class="np" hidden><button class="rnd big" type="button" id="toggle" aria-label="Play"><i class="g g-play"></i></button><a class="npt" href="#radio" role="status"><b id="nname"></b><span id="nstate"></span></a><button class="rnd flat" type="button" id="next" aria-label="Next station"><i class="g g-next"></i></button></div>
+
+<div id="stage" hidden>
+ <div class="still" id="still"></div><video id="film" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+ <div id="bigclock" hidden></div>
+ <div class="ui top"><button class="rnd glass" type="button" id="leave" aria-label="Back"><i class="g g-back"></i></button><b id="sname"></b></div>
+ <div class="ui bottom"><button class="rnd glass" type="button" id="ssound" aria-label="Sound off"><i class="g g-sound"></i></button>
+  <div class="seg glass" id="timer" aria-label="Stop after"><button type="button" data-min="0">No limit</button><button type="button" data-min="15">15 min</button><button type="button" data-min="30">30 min</button><button type="button" data-min="60">1 hour</button></div>
+  <button class="rnd glass" type="button" id="sclock" aria-label="Show clock" aria-pressed="false"><i class="g g-clock"></i></button>
+  <button class="btn glass" type="button" id="snext">Next<i class="g g-right"></i></button></div>
+ <p id="sleft" class="ui"></p>
+</div>
+
+<div id="shade" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="btitle" tabindex="-1"><header><h2 id="btitle">Weather</h2><button class="rnd" type="button" id="shut" aria-label="Close"><i class="g g-x"></i></button></header><div class="days big" id="days2"></div><label class="field"><span>City</span><select id="city"></select></label></div></div>
+<script src="app.js"></script></body></html>
