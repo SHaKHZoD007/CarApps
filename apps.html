@@ -1,68 +1,63 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#14161a"><title>All apps</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#14161a;color:#f4f1ec;font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:20px;line-height:1.35}
-main{max-width:1240px;margin:0 auto;padding:32px 32px 48px}
-a{color:inherit;text-decoration:none}
-[hidden]{display:none!important}
-.top{display:flex;align-items:center;margin-bottom:20px}
-h1{font-size:36px;margin:0}
-.back{display:flex;align-items:center;min-height:56px;padding:0 24px;margin-right:22px;border-radius:14px;background:#22262d;font-size:20px;font-weight:600}
-input{width:100%;height:76px;padding:0 24px;border:2px solid #4a515d;border-radius:16px;background:#1b1e24;color:#f4f1ec;font:inherit;font-size:26px;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#a3a8b2}
-input:focus{outline:none;border-color:#ee9160}
-.chips{display:flex;flex-wrap:wrap;margin:16px -5px 0}
-button{min-height:56px;margin:5px;padding:0 24px;border:0;border-radius:14px;background:#22262d;color:#f4f1ec;font:inherit;font-weight:600;cursor:pointer}
-button[aria-pressed=true]{background:#d9713a;color:#1b0f08}
-#count{margin:22px 0 12px;color:#b4b8c0;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.app{display:flex;align-items:center;min-height:112px;padding:16px 20px;border-radius:16px;background:#22262d}
-.app:active,.back:active,.more a:active{background:#323843}
+<script>if(screen.width>1700)document.querySelector("meta[name=viewport]").content="width="+Math.round(screen.width/(screen.width>2200?1.7:1.3))</script>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1630"><title>Downloads</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css"><style>
+#q{height:76px;font-size:26px;max-width:1420px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+#count{margin:24px 0 6px;color:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.app{display:flex;align-items:center;min-height:108px;border-bottom:2px solid var(--panel)}
+.app:active{background:var(--panel)}
 .app img{width:72px;height:72px;margin-right:18px;border-radius:16px;flex:none}
-.app b{display:block;font-size:24px;line-height:1.2}
-.app span{display:block;margin-top:4px;font-size:18px;color:#c3c7ce}
-#tip{position:fixed;left:24px;right:24px;bottom:24px;padding:22px 26px;border-radius:16px;background:#f4f1ec;color:#14161a;font-size:22px;font-weight:600}
-#shade{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,7,9,.78)}
-#box{width:100%;max-width:1040px;max-height:100%;overflow-y:auto;padding:28px 32px 32px;border-radius:24px;background:#1f2329;outline:none}
-.head{display:flex;align-items:center}
+.app b{display:block;font-size:23px;line-height:1.2;font-weight:700}
+.app span{display:block;margin-top:3px;font-size:18px;color:var(--mist)}
+#box{max-width:1040px;outline:none}
+#box .head{display:flex;align-items:center}
 .head img{width:100px;height:100px;margin-right:24px;border-radius:22px;flex:none}
 .head div{flex:1;min-width:0}
-.head h2{margin:0;font-size:36px;line-height:1.15}
-.head p{margin:4px 0 0;color:#c3c7ce;font-size:20px}
-#close{align-self:flex-start;width:64px;height:64px;margin:0 0 0 16px;padding:0;background:#323843;flex:none}
-#close svg{display:block;width:30px;height:30px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
-#get{display:flex;align-items:center;justify-content:center;min-height:76px;margin:24px 0 0;padding:0 28px;border-radius:16px;background:#d9713a;color:#1b0f08;font-size:26px;font-weight:700;text-align:center}
-#get:active{background:#c4602b}
-#note{margin:10px 0 0;color:#b4b8c0;font-size:18px}
-#shots{display:flex;margin:24px -32px 0;padding:0 18px 0 32px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-#shots img{height:300px;width:auto;margin-right:14px;border-radius:12px;background:#323843;flex:none}
-#box h3{margin:24px 0 4px;font-size:22px}
-#box h3+p{margin:0;font-size:21px;max-width:62ch}
-#tip{z-index:3}
+.head h2{font-size:36px}
+.head p{margin-top:4px;color:var(--mist)}
+#close{align-self:flex-start;margin-left:16px}
+#get{display:flex;min-height:76px;margin-top:24px;font-size:26px}
+#note{margin-top:10px;color:var(--mist);font-size:18px}
+#shots{display:flex;margin:24px -34px 0;padding:0 20px 0 34px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#shots img{height:300px;width:auto;margin-right:14px;border-radius:12px;background:var(--raise);flex:none}
+#box h3{margin:24px 0 4px}
+#box h3+p{max-width:62ch}
+#tip{position:fixed;z-index:40;left:24px;right:24px;bottom:24px;padding:22px 26px;border-radius:16px;background:var(--snow);color:var(--ink);font-size:22px;font-weight:600}
 .more{margin-top:32px}
-.more p{margin:0 0 12px;font-size:22px;overflow-wrap:anywhere}
-.more a{display:inline-flex;align-items:center;min-height:64px;margin:0 10px 10px 0;padding:0 26px;border-radius:14px;background:#22262d;font-weight:600}
-a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){#shade{padding:0;align-items:flex-end}#box{max-height:94%;padding:20px 16px 24px;border-radius:20px 20px 0 0}.head img{width:72px;height:72px;margin-right:14px;border-radius:16px}.head h2{font-size:26px}.head p{font-size:17px}#close{width:52px;height:52px}#shots{margin:20px -16px 0;padding:0 2px 0 16px}#shots img{height:260px}main{padding:20px 16px 36px}h1{font-size:30px}.grid{grid-template-columns:1fr}.app{min-height:0}input{height:64px;font-size:22px}button{padding:0 18px}.more a{width:100%}}
-</style></head><body><main>
-<div class="top"><a class="back" href="./">Back</a><h1>All apps</h1></div>
+.more p{margin-bottom:12px;font-size:22px;overflow-wrap:anywhere}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}#shade{padding:0;align-items:flex-end}#box{max-height:94%;border-radius:20px 20px 0 0}.head img{width:72px;height:72px;margin-right:14px;border-radius:16px}.head h2{font-size:26px}#shots{margin:20px -18px 0;padding:0 4px 0 18px}#shots img{height:260px}}
+</style></head><body>
+<nav id="rail" aria-label="Main">
+<a href="./#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="./#radio"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.500" r="2.500"/><path d="M15 13h2M15 16h2"/></svg>Radio</a>
+<a href="./#games"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l.6 4a2.500 2.500 0 0 1-4.600 1.500L15.500 15h-7L7 17.500A2.500 2.500 0 0 1 2.400 16L3 12a4 4 0 0 1 4-4zM8 10.500v3M6.500 12h3M16 12h.01"/></svg>Games</a>
+<a href="./#drive"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></svg>Trip</a>
+<a href="./#relax"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Relax</a>
+<a href="./#car"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.500-1L8 6h8l2.500 5 2.500 1v4zM6 16v2M18 16v2M6 11h12"/></svg>My car</a>
+<a href="./#pc"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg>PC</a>
+<a class="down" href="apps.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Downloads</a>
+</nav>
+<main id="main"><div class="view">
+<header><h1>Downloads</h1></header>
+<p class="msg" id="lib" style="margin:0 0 24px" hidden>The car's own browser can't save files. Open this page in Fennec or another browser, or find the app in Aurora Store.</p>
 <input id="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
 <div class="chips" id="chips"></div>
 <p id="count" role="status"></p>
 <div class="grid" id="list"></div>
 <div class="more" id="more" hidden><p id="moreText"></p>
-<a id="sm">APKMirror</a><a id="sf">F-Droid</a></div>
-</main>
+<span class="btns"><a class="btn" id="sm">APKMirror</a><a class="btn" id="sf">F-Droid</a></span></div>
+</div></main>
 <div id="shade" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="name" tabindex="-1">
 <div class="head"><img id="icon" alt="" width="100" height="100"><div><h2 id="name"></h2><p id="sub"></p></div>
-<button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<a id="get"></a><p id="note"></p>
+<button id="close" class="btn" type="button">Close</button></div>
+<a id="get" class="btn go"></a><p id="note"></p>
 <div id="shots"></div>
 <h3>What is it?</h3><p id="what"></p>
-<h3>Get it if</h3><p id="why"></p>
+<h3>Good for you if</h3><p id="why"></p>
 </div></div>
 <div id="tip" role="status" hidden></div>
 <script src="apk.js"></script>
@@ -101,15 +96,23 @@ var APPS=[
 ["Luanti","Games","Block building","f","net.minetest.minetest","майнкрафт minecraft minetest игра"],
 ["PPSSPP","Games","PSP emulator","f","org.ppsspp.ppsspp","эмулятор игра"],
 ["RetroArch","Games","Emulator for old consoles","f","com.retroarch","эмулятор игра"],
+["Lichess","Games","Chess with real people","f","org.lichess.mobileV2","шахматы chess"],
+["Mindustry","Games","Build and defend a factory","f","io.anuke.mindustry","стратегия"],
+["Unciv","Games","Build an empire, turn by turn","f","com.unciv.app","цивилизация civilization"],
+["Shattered Pixel Dungeon","Games","Explore a dungeon","f","com.shatteredpixel.shatteredpixeldungeon","подземелье rpg"],
 ["Puzzles","Games","Collection of small puzzles","f","name.boyle.chris.sgtpuzzles","головоломки игра"],
 ["Open Sudoku","Games","Sudoku","f","org.moire.opensudoku","судоку игра"],
 ["Baby Dots","Games","For small children","f","com.serwylo.babydots","дети игра"],
 ["Telegram","Chat","Messages and calls","https://telegram.org/dl/android/apk","tg","телеграм"],
-["WhatsApp","Chat","Messages and calls","https://www.whatsapp.com/android/current/WhatsApp.apk","wa","ватсап вацап"],
+["WhatsApp","Chat","Messages and calls","https://d.apkpure.com/b/APK/com.whatsapp?version=latest","wa","ватсап вацап"],
 ["VK","Chat","Social network","https://vk.en.uptodown.com/android/download","com.vkontakte.android","вконтакте вк"],
 ["OK","Chat","Social network","https://ok-ru.en.uptodown.com/android/download","ru.ok.android","одноклассники"],
 ["MAX","Chat","Messages and calls","a","ru.oneme.app","макс"],
 ["Aurora Store","Tools","Free apps from Google Play","f","com.aurora.store","google play гугл магазин"],
+["RustDesk","Tools","Control your PC from the car","f","com.carriez.flutter_hbb","компьютер remote desktop windows"],
+["Moonlight","Games","Play your PC's games here","f","com.limelight","компьютер стрим windows"],
+["RadioDroid","Music","Thousands of radio stations","f","net.programmierecke.radiodroid2","радио"],
+["Bubble","Tools","Spirit level and ruler","f","org.woheller69.level","уровень"],
 ["F-Droid","Tools","Open-source app store","https://f-droid.org/F-Droid.apk","org.fdroid.fdroid","магазин"],
 ["Droid-ify","Tools","Simple F-Droid store","f","com.looker.droidify","магазин"],
 ["Fennec","Tools","Web browser based on Firefox","f","org.mozilla.fennec_fdroid","браузер firefox"],
@@ -130,7 +133,7 @@ var APPS=[
 var CATS=["All","Music","Video","Maps","Games","Chat","Books","Tools"],cat="All";
 function $(i){return document.getElementById(i)}
 function el(t,s){var e=document.createElement(t);if(s)e.textContent=s;return e}
-var PC=/Windows|Macintosh|iPhone|iPad/.test(navigator.userAgent),timer;
+var LI=/LiBrowser/.test(navigator.userAgent),PC=!LI&&/Windows|Macintosh|iPhone|iPad/.test(navigator.userAgent),timer; // the car's browser calls itself Windows
 function store(a){return a[3]==="a"}
 // In the car: open the app's own page in Aurora. If Aurora is missing, the browser downloads Aurora instead.
 function link(a){
@@ -165,15 +168,15 @@ function draw(){
 // The app window follows the address (#app-id), so the browser's Back button closes it.
 var last=null,opened=false;
 function show(){
-  var id=decodeURIComponent(location.hash.slice(1)),a=APPS.filter(function(x){return x[4]===id})[0];
+  var id=location.hash.slice(1),a=APPS.filter(function(x){return x[4]===id&&!(PC&&x[3]==="a")})[0]; // ids are plain, nothing to decode
   $("shade").hidden=!a;document.body.style.overflow=a?"hidden":"";
   if(!a){opened=false;if(last){last.focus();last=null}return}
   var i=INFO[id],up=/uptodown/.test(a[3]),shots=$("shots");
-  $("icon").src="icons/"+id+".png";$("name").textContent=a[0];$("sub").textContent=a[1]+" \u00b7 "+a[2];
+  $("icon").src="icons/"+id+".png";$("name").textContent=a[0];$("sub").textContent=a[1]+", "+a[2].charAt(0).toLowerCase()+a[2].slice(1);
   $("what").textContent=i[0];$("why").textContent=i[1];
   $("get").textContent=store(a)?"Install with Aurora Store":up?"Go to download":"Download";
   $("get").href=link(a);$("get").onclick=function(){if(store(a))tapped(a)};
-  $("note").textContent=store(a)?"Opens this app in Aurora Store. Tap Install there.":up?"Opens the APK page on Uptodown. Tap Download there.":"The APK starts downloading. Open it when it is finished, then tap Install.";
+  $("note").textContent=LI?"The car's own browser can't save files. Open this page in Fennec, or find this app in Aurora Store.":store(a)?"Opens this app in Aurora Store. Tap Install there.":up?"Opens the APK page on Uptodown. Tap Download there.":"The APK starts downloading. Open it when it is finished, then tap Install.";
   shots.textContent="";shots.hidden=!i[2];shots.scrollLeft=0;
   for(var n=1;n<=i[2];n++){var m=el("img");m.src="shots/"+id+"-"+n+".jpg";m.alt=a[0]+" screenshot "+n;shots.appendChild(m)}
   $("box").scrollTop=0;$("box").focus();
@@ -185,9 +188,9 @@ $("shade").onclick=function(e){if(e.target===this)hide()};
 document.onkeydown=function(e){if(e.key==="Escape"&&!$("shade").hidden)hide()};
 window.onhashchange=show;
 CATS.forEach(function(c){
-  var b=el("button",c);b.type="button";b.setAttribute("aria-pressed",c===cat);
+  var b=el("button",c);b.type="button";b.className="btn";b.setAttribute("aria-pressed",c===cat);
   b.onclick=function(){cat=c;var all=$("chips").children;for(var i=0;i<all.length;i++)all[i].setAttribute("aria-pressed",all[i]===b);draw()};
   $("chips").appendChild(b);
 });
-$("q").oninput=draw;draw();show();
+$("lib").hidden=!LI;$("q").oninput=draw;draw();show();
 </script></body></html>

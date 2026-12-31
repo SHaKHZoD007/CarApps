@@ -279,5 +279,45 @@ var INFO={
   "A book reader with many settings.",
   "You read a lot and want full control over text size and layout.",
   3
+ ],
+ "org.lichess.mobileV2": [
+  "Free chess against people, the computer, or daily puzzles. No ads.",
+  "You want real opponents, not only the chess on our Games page. Online games need internet.",
+  3
+ ],
+ "io.anuke.mindustry": [
+  "Build conveyor belts and turrets, and defend your base.",
+  "You like strategy games that last for hours. It works offline.",
+  3
+ ],
+ "com.unciv.app": [
+  "A free game in the style of Civilization V.",
+  "You have a long wait. One game can last many evenings, and it works offline.",
+  3
+ ],
+ "com.shatteredpixel.shatteredpixeldungeon": [
+  "A dungeon adventure where every game is different.",
+  "You like role-playing games. It is easy to learn and hard to win.",
+  3
+ ],
+ "com.carriez.flutter_hbb": [
+  "See and control your Windows PC on this screen.",
+  "You need a file or program from home. The PC must be on, with RustDesk running.",
+  3
+ ],
+ "com.limelight": [
+  "Streams games from your own PC to the car.",
+  "You have a gaming PC. It needs Sunshine on the PC, fast internet and a gamepad.",
+  3
+ ],
+ "net.programmierecke.radiodroid2": [
+  "Radio stations from all over the world.",
+  "You want more stations than our Radio page, playing while you use other apps.",
+  0
+ ],
+ "org.woheller69.level": [
+  "Shows if a surface is level, and has a small ruler.",
+  "You want to level the car for camping or check a shelf.",
+  3
  ]
 };

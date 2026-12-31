@@ -1,4 +1,4 @@
-"""Refresh the direct F-Droid APK links in apk.js and index.html."""
+"""Refresh the direct F-Droid APK links in apk.js."""
 import json
 import re
 import sys
@@ -48,8 +48,4 @@ missing = [a for a in ids if a not in links]
 if missing:
     sys.exit(f"No link for: {missing}")
 open("apk.js", "w").write("var APK=" + json.dumps({a: links[a] for a in ids}, indent=1) + ";\n")
-index = open("index.html", encoding="utf-8").read()
-for app in ids:
-    index = re.sub(rf"https://f-droid\.org/repo/{re.escape(app)}_[^\"]+\.apk", links[app], index)
-open("index.html", "w", encoding="utf-8").write(index)
 print(len(ids), "links ready")

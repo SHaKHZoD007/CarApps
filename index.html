@@ -1,49 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#14161a"><title>Car apps</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#14161a;color:#f4f1ec;font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:20px;line-height:1.35}
-main{max-width:1240px;margin:0 auto;padding:36px 32px 48px}
-h1{font-size:36px;font-weight:700;margin:0}
-.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
-.all{display:flex;align-items:center;min-height:64px;padding:0 26px;border-radius:14px;background:#f4f1ec;color:#14161a;font-size:22px;font-weight:600}
-.all:active{background:#d5d0c7}
-.all svg{width:28px;height:28px;margin-right:12px}
-h2{font-size:24px;font-weight:600;margin:40px 0 14px}
-a{color:inherit;text-decoration:none}
-svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.first{display:flex;align-items:center;padding:30px 32px;border-radius:20px;background:#d9713a;color:#1b0f08}
-.first:active{background:#c4602b}
-.first b{display:block;font-size:34px;line-height:1.2}
-.first span{display:block;margin-top:6px;font-size:21px}
-.first svg{width:56px;height:56px;margin-left:auto;flex:none}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.app{display:flex;align-items:center;min-height:116px;padding:20px 22px;border-radius:16px;background:#22262d}
-.app:active{background:#323843}
-.app b{display:block;font-size:25px;line-height:1.2}
-.app span{display:block;margin-top:4px;font-size:18px;color:#b4b8c0}
-.app img,.first img{width:68px;height:68px;margin-right:20px;border-radius:15px;flex:none}
-a:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.note{margin:36px 0 0;color:#b4b8c0;font-size:18px}
-@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){main{padding:24px 16px 36px}.grid{grid-template-columns:1fr}.all{width:100%;margin-top:16px}.first{padding:24px 20px}.first b{font-size:28px}.first svg{width:40px;height:40px;margin-left:16px}.app{min-height:92px}}
-</style></head><body><main>
-<div class="top"><h1>Car apps</h1><a class="all" href="apps.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Search all apps</a></div>
-<a href="test.html" style="display:block;margin:0 0 20px;padding:24px 28px;border-radius:16px;background:#f4f1ec;color:#14161a;font-size:26px;font-weight:700;text-decoration:none">Download not working? Tap here to test</a>
-<a class="first" href="apps.html#com.aurora.store"><img src="icons/com.aurora.store.png" alt="" width="68" height="68"><div><b>Install Aurora Store first</b><span>Free apps like Spotify and Yandex Music. Choose Anonymous, no account needed</span></div>
-<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a>
-<h2>Download</h2>
-<div class="grid">
-<a class="app" href="apps.html#tg"><img src="icons/tg.png" alt="" width="68" height="68"><div><b>Telegram</b><span>Messages</span></div></a>
-<a class="app" href="apps.html#org.videolan.vlc"><img src="icons/org.videolan.vlc.png" alt="" width="68" height="68"><div><b>VLC</b><span>Films and music from USB</span></div></a>
-<a class="app" href="apps.html#org.fdroid.fdroid"><img src="icons/fd.png" alt="" width="68" height="68"><div><b>F-Droid</b><span>Open-source app store</span></div></a>
-</div>
-<h2>Play in the browser</h2>
-<div class="grid">
-<a class="app" href="https://music.yandex.ru"><img src="icons/ru.yandex.music.png" alt="" width="68" height="68"><div><b>Yandex Music</b><span>No install</span></div></a>
-<a class="app" href="https://open.spotify.com"><img src="icons/spotify.png" alt="" width="68" height="68"><div><b>Spotify</b><span>No install</span></div></a>
-<a class="app" href="https://m.youtube.com"><img src="icons/youtube.png" alt="" width="68" height="68"><div><b>YouTube</b><span>No install</span></div></a>
-</div>
-<p class="note">Use while parked. Downloads come from official sites, F-Droid, APKPure and Uptodown.</p>
-</main></body></html>
+<script>if(screen.width>1700)document.querySelector("meta[name=viewport]").content="width="+Math.round(screen.width/(screen.width>2200?1.7:1.3))</script>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1630"><title>Car screen</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css"></head><body>
+<nav id="rail" aria-label="Main">
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#radio"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.500" r="2.500"/><path d="M15 13h2M15 16h2"/></svg>Radio</a>
+<a href="#games"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l.6 4a2.500 2.500 0 0 1-4.600 1.500L15.500 15h-7L7 17.500A2.500 2.500 0 0 1 2.400 16L3 12a4 4 0 0 1 4-4zM8 10.500v3M6.500 12h3M16 12h.01"/></svg>Games</a>
+<a href="#drive"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></svg>Trip</a>
+<a href="#relax"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Relax</a>
+<a href="#car"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.500-1L8 6h8l2.500 5 2.500 1v4zM6 16v2M18 16v2M6 11h12"/></svg>My car</a>
+<a href="#pc"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg>PC</a>
+<a class="down" href="apps.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Downloads</a>
+</nav>
+<main id="main">
+
+<div id="v-home" hidden>
+ <div id="hero"><canvas id="sky" aria-hidden="true"></canvas>
+  <div id="now"><div id="clock">00:00</div><div id="date"></div></div>
+  <button id="weather" type="button"><span id="wicon"></span><span><span id="temp">Weather</span><span id="wtext">Loading</span></span></button></div>
+ <div class="home">
+  <div id="tuner"><button class="play" type="button" data-toggle aria-label="Play radio"></button><div><div id="tname"></div><p class="sub" id="tstate"></p></div><div id="presets"></div></div>
+  <div class="links" id="links"></div>
+  <div class="split"><div class="mini" id="mini"></div>
+   <div id="money"><label aria-label="Dollars"><b>$</b><input id="usd" type="number" inputmode="decimal" min="0" value="1"></label><div><div id="sum"></div><p class="sub" id="rate">Loading today's rate</p></div></div></div>
+ </div></div>
+
+<div id="v-radio" class="view" hidden><header><h1>Radio</h1><p>Live stations. The music keeps playing on every page of this menu, except Downloads.</p></header>
+ <section id="favs" hidden><h2>Your stations</h2><div class="stations"></div></section><div id="stations"></div>
+ <section><h2>Find a station</h2><form class="find"><input type="search" id="q" placeholder="Station name" aria-label="Station name"><button class="btn go" type="submit">Search</button></form><p id="found" role="status"></p><div class="stations" id="results"></div></section></div>
+
+<div id="v-games" class="view" hidden><header><h1>Games</h1><p>Only while parked. They run right here, with nothing to install.</p></header>
+ <section><div class="games" id="glist"></div></section><section><h2>For children</h2><div class="games" id="klist"></div></section></div>
+
+<div id="v-drive" class="view" hidden><header><h1>Trip</h1></header>
+ <div class="gauge"><div><div id="speed">0</div><p>km/h by GPS</p></div><div><dl><div><dt>Distance</dt><dd id="dist">0.0 km</dd></div><div><dt>Time</dt><dd id="time">0:00</dd></div><div><dt>Heading</dt><dd id="head">–</dd></div><div><dt>Altitude</dt><dd id="alt">–</dd></div><div><dt>Top speed</dt><dd id="top">0 km/h</dd></div><div><dt>Average</dt><dd id="avg">0 km/h</dd></div></dl>
+ <div class="btns" style="margin-top:28px"><button class="btn go" id="gps" type="button">Start trip</button><button class="btn" id="zero" type="button">Reset</button></div></div></div>
+ <p class="msg" id="gmsg" role="status" hidden></p>
+ <section><h2>Find nearby</h2><div class="near" id="near"></div></section>
+ <section><h2>Fuel cost</h2><div class="calc"><label><span>Distance, km</span><input id="fkm" type="number" inputmode="decimal" min="0"></label><label><span>Litres per 100 km</span><input id="fl" type="number" inputmode="decimal" min="0" step="0.1"></label><label><span>Price per litre, soʻm</span><input id="fp" type="number" inputmode="numeric" min="0"></label><div><span class="sub">This trip takes</span><output id="fsum"></output><span class="sub" id="fhint"></span></div></div></section></div>
+
+<div id="v-relax" class="view" hidden><header><h1>Relax</h1><p>For charging stops and waiting. Pick a sound and lean back.</p></header>
+ <div class="scenes" id="scenes"></div>
+ <div id="rest"><h3>Stop after</h3><div class="btns" id="timer"><button class="btn" type="button" data-min="0">Never</button><button class="btn" type="button" data-min="15">15 min</button><button class="btn" type="button" data-min="30">30 min</button><button class="btn" type="button" data-min="60">1 hour</button></div></div></div>
+
+<div id="v-car" class="view" hidden><header><h1>My car</h1></header>
+ <section><h2>Service diary</h2><p class="sub" style="margin-bottom:8px">Saved only in this browser. Nobody else can see it.</p><div class="jobs" id="jobs"></div><label style="margin-top:24px"><span>Notes</span><textarea id="notes" placeholder="Tyre pressure, shop phone number, parking spot"></textarea></label></section>
+ <section><h2>Warning lights</h2><p class="sub" style="margin-bottom:8px">Red means stop safely now. Orange means check it soon. Green and blue only show that something is on.</p><div class="lights" id="lights"></div></section>
+ <section><h2>If the screen freezes</h2><p style="max-width:66ch">Park and shift to P. Hold the two outermost steering wheel buttons together until the screens go dark, then let go and wait for the restart.</p></section>
+ <section><h2>Emergency in Uzbekistan</h2><div class="btns sos"><a class="btn" href="tel:103"><b>103</b>Ambulance</a><a class="btn" href="tel:102"><b>102</b>Police</a><a class="btn" href="tel:101"><b>101</b>Fire</a></div></section></div>
+
+<div id="v-pc" class="view" hidden><header><h1>Your PC in the car</h1><p>See and control your Windows computer on this screen, or play its games. Only while parked.</p></header>
+ <div class="way"><img src="icons/com.carriez.flutter_hbb.png" alt=""><div><h2>RustDesk</h2><p class="sub">Free remote control. Opens in this browser, nothing to install in the car.</p><ol><li>On the PC, install RustDesk from rustdesk.com and leave it open.</li><li>Write down the ID it shows, and set a permanent password in its security settings.</li><li>Here, open RustDesk and type the ID and password.</li></ol><div class="btns"><a class="btn go" href="https://rustdesk.com/web/">Open RustDesk</a><a class="btn" href="apps.html#com.carriez.flutter_hbb">Get the app</a></div></div></div>
+ <div class="way"><img src="icons/com.limelight.png" alt=""><div><h2>Moonlight</h2><p class="sub">Plays your own PC's games here. Needs the app, a gamepad and fast internet.</p><ol><li>On the PC, install Sunshine, the free program that sends the picture.</li><li>In the car, install Moonlight.</li><li>Open Moonlight, choose the PC and type its PIN into Sunshine.</li></ol><div class="btns"><a class="btn go" href="apps.html#com.limelight">Get Moonlight</a></div></div></div>
+ <div class="way"><img src="icons/gfn.png" alt=""><div><h2>GeForce NOW</h2><p class="sub">Big games from the internet, with no PC. Paid, sold in Uzbekistan through GFN.AM.</p><ol><li>Check the plans and make an account on GFN.AM.</li><li>Try it on your phone first. This car's browser may be too old for it.</li></ol><div class="btns"><a class="btn go" href="https://gfn.am/">Open GFN.AM</a></div></div></div></div>
+</main>
+
+<div id="bar" hidden><button class="play" type="button" data-toggle aria-label="Stop"></button><div role="status"><b id="bname"></b><span id="bstate"></span></div><button class="btn" id="next" type="button">Next</button></div>
+<div id="stage" hidden><header><button class="btn" type="button" id="leave"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><h2 id="gname"></h2><button class="play" type="button" id="quiet" data-toggle hidden></button></header></div>
+<div id="shade" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="btitle" tabindex="-1"><header><h2 id="btitle">Weather</h2><button class="btn" type="button" id="shut">Close</button></header><div class="days" id="days"></div><label><span>City</span><select id="city"></select></label></div></div>
+<script src="art.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balloons</title><link rel="stylesheet" href="g.css"><script src="g.js"></script>
+<style>body{background:#9ad8f5}#n{position:fixed;left:28px;top:14px;color:#0b1630;font-size:72px;font-weight:800;line-height:1;pointer-events:none}</style></head><body><canvas id="c"></canvas><div id="n">0</div>
+<script>
+var x,W,H,b=[],bits=[],n=0,last=0,C=["#ff5b49","#ff9f43","#ffd93b","#3fb868","#1f5fd0","#8a4fd0","#ff7eb6"],NOTE=[523,587,659,784,880,1047];
+function size(){W=innerWidth;H=innerHeight;x=G.canvas($("c"),W,H)}
+function add(y){var r=Math.min(W,H)*(.075+Math.random()*.05);b.push({x:r+Math.random()*(W-2*r),y:y==null?H+r*1.5:y,r:r,v:H*(.09+Math.random()*.1),k:C[Math.floor(Math.random()*7)],p:Math.random()*7})}
+function loop(t){var d=Math.min(.05,(t-last)/1000||0);last=t;while(b.length<9)add();x.fillStyle="#9ad8f5";x.fillRect(0,0,W,H);x.fillStyle="#c9ecfb";[[.2,.3],[.62,.18],[.85,.5]].forEach(function(c){var u=H*.07,X=W*c[0],Y=H*c[1];x.beginPath();x.arc(X,Y,u,0,7);x.arc(X+u*1.1,Y-u*.4,u*1.2,0,7);x.arc(X+u*2.3,Y,u,0,7);x.fill()});
+  b=b.filter(function(o){return o.y>-o.r*2});b.forEach(function(o){o.y-=o.v*d;var X=o.x+Math.sin(t/900+o.p)*10;o.X=X;x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.moveTo(X,o.y+o.r*1.2);x.quadraticCurveTo(X-12,o.y+o.r*1.8,X+4,o.y+o.r*2.5);x.stroke();x.fillStyle=o.k;x.beginPath();x.ellipse(X,o.y,o.r,o.r*1.18,0,0,7);x.fill();x.beginPath();x.moveTo(X-8,o.y+o.r*1.28);x.lineTo(X+8,o.y+o.r*1.28);x.lineTo(X,o.y+o.r*1.12);x.fill();x.fillStyle="rgba(255,255,255,.55)";x.beginPath();x.ellipse(X-o.r*.38,o.y-o.r*.48,o.r*.14,o.r*.24,.5,0,7);x.fill()});
+  bits=bits.filter(function(o){return o.l>0});bits.forEach(function(o){o.x+=o.vx*d;o.y+=o.vy*d;o.vy+=700*d;o.l-=d;x.fillStyle=o.k;x.fillRect(o.x,o.y,10,10)});requestAnimationFrame(loop)}
+$("c").addEventListener("pointerdown",function(e){for(var i=b.length-1;i>=0;i--){var o=b[i];if(Math.hypot(e.clientX-(o.X||o.x),e.clientY-o.y)<o.r*1.25){b.splice(i,1);n++;$("n").textContent=n;G.tone(NOTE[n%6],.25);for(var j=0;j<14;j++)bits.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*600,vy:-Math.random()*420,l:.7,k:o.k});break}}});
+addEventListener("resize",size);size();for(var i=0;i<7;i++)add(H*(.2+i*.13));requestAnimationFrame(loop);
+</script></body></html>
