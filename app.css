@@ -2,7 +2,7 @@
 @font-face{font-family:Onest;src:url(media/fonts/onest-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(media/fonts/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 
-:root{--bg:#08090a;--panel:rgba(22,26,38,.52);--tile:rgba(255,255,255,.12);--lift:rgba(255,255,255,.24);--line:rgba(255,255,255,.13);--text:#fff;--mute:#c6ccd8;--blue:#6db3ff;--red:#ff5d52;--amber:#ffb23e;--green:#3fd48a;--r:28px;--gap:16px;--dock:104px}
+:root{--bg:#08090a;--panel:rgba(22,15,10,.74);--tile:rgba(255,240,225,.12);--lift:rgba(255,236,216,.24);--line:rgba(255,232,208,.15);--text:#fff;--mute:#d9cbbd;--blue:#f3bd85;--red:#ff5d52;--amber:#ffb23e;--green:#3fd48a;--r:28px;--gap:16px;--dock:104px}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color:var(--text);font:400 18px/1.4 Onest,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;color-scheme:dark}
 body{min-height:100vh;overflow-x:hidden;overscroll-behavior:none}
@@ -446,9 +446,27 @@ body>.np .knobs{flex:0 0 auto;margin:0}body>.np .vol{width:220px;flex:none}body>
 .now{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 30px rgba(0,0,0,.6)}
 @media(max-width:899px){body>.np{width:auto;min-width:0}.floats .page.scroll{padding-bottom:190px}}
 @media(max-width:600px){body>.np .knobs{display:none}}
+/* Cabin: dark walnut, champagne metal, smoked glass */
+:root{--metal:linear-gradient(160deg,#f6dfc3,#a97b50 38%,#e9c9a2 62%,#8c6340)}
+#bg{background:#140d08}
+#soft{background-image:url(media/wall/wood.webp)!important}
+#soft::after{background:linear-gradient(rgba(14,8,4,.12),rgba(14,8,4,.34))}
+#dock{background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,226,196,.1) 32%,rgba(0,0,0,.28)),url(media/wall/trim.webp) center/cover!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 1.5px #b98d62,0 0 0 2.5px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,236,214,.35),0 14px 34px rgba(0,0,0,.45)!important}
+.panel,#slot-home,.fact,.note,.app,.chips button{box-shadow:inset 0 1px 0 rgba(255,232,206,.28),inset 0 0 0 1px rgba(255,226,196,.1),0 8px 22px rgba(0,0,0,.22)}
+.on-home .panel,.on-home #slot-home{background:linear-gradient(155deg,rgba(255,236,214,.16),rgba(255,236,214,.03) 45%,rgba(255,236,214,.07)),rgba(34,22,14,.42);box-shadow:inset 0 1px 0 rgba(255,236,214,.42),inset 0 0 0 1px rgba(255,226,196,.13),0 12px 34px rgba(0,0,0,.25)}
+body>.np{background:rgba(44,29,19,.82);box-shadow:inset 0 1px 0 rgba(255,236,214,.35),0 0 0 1px rgba(216,172,126,.4),0 16px 44px rgba(0,0,0,.5)}
+.glass{background:linear-gradient(155deg,rgba(255,236,214,.22),rgba(255,236,214,.05)),rgba(36,24,16,.44)}
+.btn.pri{background:linear-gradient(170deg,#d59a63,#a5683a);box-shadow:inset 0 1px 0 rgba(255,240,220,.5)}.btn.pri:active{background:#94592f}
+#box{background:#22170f}#shade{background:rgba(10,6,3,.72)}#shots img,.app img,.cover img{background-color:#2b1d13}
+.globe{background:radial-gradient(closest-side at 50% 50%,rgba(40,70,150,.5) 0,rgba(20,32,70,.36) 62%,transparent 100%),#0a0807}
+.rnd.big{background:linear-gradient(160deg,#fff8ef,#ecd9c2);color:#2a1a0f}.rnd.big:active{background:#e0c8ab}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f3cfa6 var(--v),rgba(255,236,214,.2) var(--v))}
+.jump button[aria-pressed=true],.side .jump button[aria-pressed=true],.clist .btn[aria-pressed=true]{background:#f7e9d8;color:#2a1a0f}
+input::placeholder,textarea::placeholder{color:#b3a496}
+@media(max-width:899px){#dock{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.4)),url(media/wall/wood.webp) 30% 20%/900px!important}}
 /* A slow computer gets plain panels instead of live glass */
 .slow .panel,.slow #slot-home,.slow .dock,.slow body>.np,.slow .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(24,30,50,.84)!important}
-.jump .me{display:flex;align-items:center;gap:8px}.jump .me .g{width:22px;height:22px;color:#6db3ff}
+.jump .me{display:flex;align-items:center;gap:8px}.jump .me .g{width:22px;height:22px;color:#f3bd85}
 
 /* The sliding glass lens over the menu (dock.js) */
 #dock{touch-action:none;-webkit-user-select:none;user-select:none}#dock a{-webkit-user-drag:none}
