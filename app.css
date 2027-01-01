@@ -324,7 +324,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
  .photo{grid-area:photo;min-height:0}
  #slot-home{grid-area:np}
  .apps{grid-area:apps;display:flex;flex-direction:column;padding:26px 28px 22px}
- .tiles{flex:1;align-content:space-evenly;margin-top:6px;--t:clamp(76px,16vh,176px)}
+ .tiles{flex:1;align-content:space-evenly;gap:20px 8px;margin-top:6px;--t:clamp(76px,18vh,190px)}
  .tiles a{font-size:17px;gap:12px}
  .fc{grid-area:days}
  #clock{font-size:clamp(84px,13.5vh,132px)}
@@ -433,11 +433,19 @@ h1{font-size:36px;font-weight:700}
 #night.plain .lock{opacity:0}
 #night .ui.top{justify-content:space-between;background:none}
 #night.idle .ui{opacity:0;pointer-events:none}#night.idle{cursor:none}
-#ntime[aria-pressed=true]{background:rgba(255,255,255,.9);color:#0b1636}
+#ntime[aria-pressed=true],#sclock[aria-pressed=true]{background:rgba(255,255,255,.26);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 @media(max-width:899px){.fcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fcard{flex-wrap:wrap}.dock a::before,.copy .a::before{top:3px}}
 @media(max-width:520px){.fcard{min-height:200px;padding:16px}.fcard img{width:70px;height:70px}.fcard em{right:14px;top:16px}.hero .fcard img{width:78px;height:78px}.hero .ft b{font-size:25px}.hero .fcard em{width:100%;text-align:center}.dock a,.copy .a{height:58px}.dock a .g,.copy .a .g{margin:0}}
 #night.lite .sky i{animation:none!important;opacity:.7}
 @media(max-width:899px){#dock{background:rgba(16,20,34,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}}
+/* The floating player is one slim row: play, name, previous, next, volume */
+body>.np{flex-wrap:nowrap;width:620px;padding:10px 12px 10px 14px}
+body>.np .knobs{flex:0 0 220px;margin:0}body>.np .sleep,body>.np #heart{display:none}
+.floats .page.scroll{padding-bottom:130px}
+#slot-home .np{column-gap:8px}#slot-home .np .rnd.flat{width:48px}
+.now{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 30px rgba(0,0,0,.6)}
+@media(max-width:899px){body>.np{width:auto}.floats .page.scroll{padding-bottom:190px}}
+@media(max-width:600px){body>.np .knobs{display:none}}
 /* A slow computer gets plain panels instead of live glass */
 .slow .panel,.slow #slot-home,.slow .dock,.slow body>.np,.slow .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(24,30,50,.84)!important}
 .jump .me{display:flex;align-items:center;gap:8px}.jump .me .g{width:22px;height:22px;color:#6db3ff}
@@ -447,7 +455,7 @@ h1{font-size:36px;font-weight:700}
 #lens{--k:0;position:fixed;z-index:21;left:0;top:0;border-radius:18px;overflow:hidden;pointer-events:none;will-change:transform;background:rgba(255,255,255,calc(.2 - .1*var(--k)));box-shadow:0 calc(10px*var(--k)) calc(26px*var(--k)) rgba(0,0,0,calc(.42*var(--k)))}
 #lens .view{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:inherit}
 .dock.copy{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform-origin:0 0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;overflow:visible!important}
-.copy .a{font-weight:700!important;color:#fff!important}
+.copy .a{font-weight:600!important;letter-spacing:-.01em;color:#fff!important}
 #lens .rim{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;box-shadow:inset 0 1px 1px rgba(255,255,255,calc(.34 + .5*var(--k))),inset 0 0 0 1px rgba(255,255,255,calc(.14 + .2*var(--k))),inset 0 -6px 12px rgba(140,200,255,calc(.34*var(--k))),inset 0 8px 14px rgba(255,255,255,calc(.2*var(--k)))}
 /* The new page slides in the way the lens went. No fading: it would switch the glass off for a moment. */
 .page.in{animation:pin .42s cubic-bezier(.2,.9,.25,1)}
