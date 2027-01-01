@@ -388,7 +388,7 @@ h1{font-size:36px;font-weight:700}
 .dock a[aria-current]{background:none;color:#fff}
 
 /* Home */
-#full{position:absolute;z-index:3;right:4px;top:4px}
+#full,#look{position:absolute;z-index:3;right:4px;top:4px}#look{top:80px}
 .tiles i{box-shadow:0 8px 20px rgba(0,0,0,.26)}
 .tiles span,.day,.day small,.days>small{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .on-home .npt span,.fch small{color:#e3e8f2}
@@ -410,6 +410,7 @@ h1{font-size:36px;font-weight:700}
 
 /* Night sky, full screen */
 #night{position:fixed;z-index:50;top:0;left:0;right:0;bottom:0;overflow:hidden;background:#0b1636 url(media/wall/night.webp) center/cover no-repeat;-webkit-user-select:none;user-select:none}
+#night.green{background-image:url(media/wall/green.webp)}#night.green .pic{display:none}
 .pic{position:absolute;left:50%;top:50%;width:max(100vw,149.88vh);height:max(100vh,66.72vw);transform:translate(-50%,-50%);opacity:0;transition:opacity 1.6s}
 #night.go .pic{opacity:1}
 .sky,.sky i,.hills{position:absolute;left:0;width:100%;background:0 0/100% 100% no-repeat}
