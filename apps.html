@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(screen.width>1700)document.querySelector("meta[name=viewport]").content="width="+Math.round(screen.width/(screen.width>2200?1.7:1.3))</script>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#08090a"><title>Downloads</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css?v=6340f66a"></head><body class="dl">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css?v=1caf5247"></head><body class="dl">
 <nav id="dock" aria-label="Main">
 <a href="./#home"><i class="g g-home"></i><span>Home</span></a>
 <a href="./#radio"><i class="g g-globe"></i><span>Radio</span></a>
 <a href="./#relax"><i class="g g-leaf"></i><span>Relax</span></a>
+<a href="./#films"><i class="g g-film"></i><span>Films</span></a>
 <a href="./#games"><i class="g g-games"></i><span>Games</span></a>
-<a href="./#car"><i class="g g-car"></i><span>My car</span></a>
-<a href="./#pc"><i class="g g-pc"></i><span>PC</span></a>
+<a href="./#weather"><i class="g g-weather"></i><span>Weather</span></a>
 <a class="last" href="apps.html" aria-current="page"><i class="g g-down"></i><span>Downloads</span></a>
 </nav>
 <main id="main"><section class="page scroll">
@@ -25,7 +25,7 @@
 <div id="shade" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="name" tabindex="-1">
 <div class="head"><img id="icon" alt="" width="96" height="96"><div><h2 id="name"></h2><p id="sub"></p></div>
 <button id="close" class="rnd" type="button" aria-label="Close"><i class="g g-x"></i></button></div>
-<a id="get" class="btn pri"></a><p id="note"></p>
+<a id="get" class="btn pri"></a><p id="note"></p><a id="alt" hidden>Or get the APK file from Uptodown</a>
 <div id="shots"></div>
 <h3>What is it?</h3><p id="what"></p>
 <h3>Good for you if</h3><p id="why"></p>
@@ -105,7 +105,8 @@ var CATS=["All","Music","Video","Maps","Games","Chat","Books","Tools"],cat="All"
 function $(i){return document.getElementById(i)}
 function el(t,s){var e=document.createElement(t);if(s)e.textContent=s;return e}
 var LI=/LiBrowser/.test(navigator.userAgent),PC=!LI&&/Windows|Macintosh|iPhone|iPad/.test(navigator.userAgent),timer; // the car's browser calls itself Windows
-function store(a){return a[3]==="a"}
+function site(a){return/uptodown/.test(a[3])} // no plain file from the maker: one tap in Aurora Store, the APK page as a second way
+function store(a){return a[3]==="a"||site(a)&&!PC}
 // In the car: open the app's own page in Aurora. If Aurora is missing, the browser downloads Aurora instead.
 function link(a){
   if(a[3]==="f")return APK[a[4]];
@@ -145,9 +146,10 @@ function show(){
   var i=INFO[id],up=/uptodown/.test(a[3]),shots=$("shots");
   $("icon").src="icons/"+id+".png";$("name").textContent=a[0];$("sub").textContent=a[1]+", "+a[2].charAt(0).toLowerCase()+a[2].slice(1);
   $("what").textContent=i[0];$("why").textContent=i[1];
-  $("get").textContent=store(a)?"Install with Aurora Store":up?"Go to download":"Download";
+  $("get").textContent=store(a)?"Install":up?"Go to download":"Download";
   $("get").href=link(a);$("get").onclick=function(){if(store(a))tapped(a)};
-  $("note").textContent=LI?"The car's own browser can't save files. Open this page in Fennec, or find this app in Aurora Store.":store(a)?"Opens this app in Aurora Store. Tap Install there.":up?"Opens the APK page on Uptodown. Tap Download there.":"The APK starts downloading. Open it when it is finished, then tap Install.";
+  $("alt").hidden=!(site(a)&&store(a));$("alt").href=a[3];
+  $("note").textContent=LI?"The car's own browser can't save files. Open this page in Fennec, or find this app in Aurora Store.":store(a)?"Opens this app in Aurora Store, where you tap Install. Aurora must be installed first.":up?"Opens the APK page on Uptodown. Tap Download there.":"The APK starts downloading. Open it when it is finished, then tap Install.";
   shots.textContent="";shots.hidden=!i[2];shots.scrollLeft=0;
   for(var n=1;n<=i[2];n++){var m=el("img");m.src="shots/"+id+"-"+n+".jpg";m.alt=a[0]+" screenshot "+n;shots.appendChild(m)}
   $("box").scrollTop=0;$("box").focus();
