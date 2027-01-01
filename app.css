@@ -97,12 +97,6 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.75;padding:8px}
 .days.big{margin:8px 0 4px}
 .days.big div{padding:18px 0;border-radius:20px;background:var(--tile);font-size:17px}
 .days.big b{font-size:28px}
-.money{display:flex;flex-direction:column;justify-content:center}
-.usd{display:flex;align-items:center;margin-top:10px;height:64px;padding:0 16px;border-radius:18px;background:var(--tile)}
-.usd span{color:var(--mute);font-size:22px;font-weight:600}
-.usd input{min-height:0;height:100%;padding:0 0 0 8px;background:none;font-size:22px;font-weight:600}
-#sum{margin-top:8px;font-size:24px;font-weight:600;white-space:nowrap}
-.money .sub{font-size:15px}
 
 /* Now playing: one control, moved to where the page wants it */
 .np{display:flex;align-items:center;gap:14px;min-width:0}
@@ -309,14 +303,13 @@ body>.np{position:fixed;z-index:15;right:20px;bottom:20px;width:440px;max-width:
  .body{overflow-y:auto;overscroll-behavior:contain}
 }
 @media(min-width:900px) and (min-height:600px){
- .home{height:calc(100vh - 2*var(--gap));grid-template-columns:minmax(0,41fr) minmax(0,31fr) minmax(0,28fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"photo apps apps" "np days money"}
+ .home{height:calc(100vh - 2*var(--gap));grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"photo apps" "np days"}
  .photo{grid-area:photo;min-height:0}
  #slot-home{grid-area:np}
  .apps{grid-area:apps;display:flex;flex-direction:column;padding:26px 28px 22px}
  .tiles{flex:1;align-content:space-evenly;margin-top:6px;--t:clamp(76px,16vh,176px)}
  .tiles a{font-size:17px;gap:12px}
  .days{grid-area:days}
- .money{grid-area:money;padding:18px 22px}
  #clock{font-size:clamp(84px,13.5vh,132px)}
 }
 @media(min-width:1400px){.covers{grid-template-columns:repeat(6,minmax(0,1fr))}.covers.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -350,4 +343,3 @@ body>.np{position:fixed;z-index:15;right:20px;bottom:20px;width:440px;max-width:
 /* Room under the page while the player floats over it */
 .floats .page.scroll,.floats .body{padding-bottom:130px}
 @media(max-width:899px){.floats .page.scroll,.floats .body{padding-bottom:210px}}
-#sum{overflow:hidden;text-overflow:ellipsis}

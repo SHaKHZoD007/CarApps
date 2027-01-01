@@ -43,15 +43,8 @@ function shut(){if($("shade").hidden)return;$("shade").hidden=true;$("main").ine
 $("shut").onclick=shut;$("shade").onclick=function(e){if(e.target===this)shut()};
 weather();setInterval(weather,6e5);setInterval(wall,3e5);
 
-/* Dollar to soʻm */
-var rate=mem.get("rate",null);
-function sum(){var v=parseFloat($("usd").value);$("sum").textContent=rate?(v>=0?v*rate.v<1e14?nf(v*rate.v)+" soʻm":"Too big":"Type an amount"):"–"}
-function rateText(){if(rate)$("rate").textContent="1 $ = "+nf(rate.v)+" soʻm, "+rate.d;sum()}
-$("usd").value=mem.get("usd","100");$("usd").oninput=function(){mem.set("usd",this.value);sum()};rateText();
-getJSON("https://open.er-api.com/v6/latest/USD").then(function(j){rate={v:j.rates.UZS,d:new Date(j.time_last_update_unix*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};mem.set("rate",rate);rateText()}).catch(function(){if(!rate)$("rate").textContent="No connection for today's rate"});
-
 /* Apps on Home. Real icons; the two with see-through corners sit smaller on the tile. */
-[["YouTube","https://m.youtube.com","youtube"],["Yandex Music","https://music.yandex.ru","ru.yandex.music"],["Spotify","https://open.spotify.com","spotify"],["Telegram","https://web.telegram.org/a/","tg"],["Yandex Maps","https://yandex.uz/maps/","ru.yandex.yandexmaps"],["Google Maps","https://www.google.com/maps","com.google.android.apps.maps"],["Kinopoisk","https://www.kinopoisk.ru","ru.kinopoisk"],["News","https://www.gazeta.uz","gazeta"]].forEach(function(l){var a=el("a"),i=el("i",""),m=el("img");a.href=l[1];m.alt="";m.src="media/home/"+l[2]+".webp";i.appendChild(m);a.appendChild(i);a.appendChild(el("span","",l[0]));$("links").appendChild(a)});
+[["YouTube","https://m.youtube.com","youtube"],["Yandex Music","https://music.yandex.ru","ru.yandex.music"],["Spotify","https://open.spotify.com","spotify"],["Telegram","https://web.telegram.org/a/","tg"],["Yandex Maps","https://yandex.uz/maps/","ru.yandex.yandexmaps"],["Google Maps","https://www.google.com/maps","com.google.android.apps.maps"],["Kinopoisk","https://www.kinopoisk.ru","ru.kinopoisk"]].forEach(function(l){var a=el("a"),i=el("i",""),m=el("img");a.href=l[1];m.alt="";m.src="media/home/"+l[2]+".webp";i.appendChild(m);a.appendChild(i);a.appendChild(el("span","",l[0]));$("links").appendChild(a)});
 
 /* Radio. A station is [name, line under it, address, latitude, longitude, country code]. */
 var TAS=[41.31,69.28];
