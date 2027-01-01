@@ -6,6 +6,8 @@ function all(s,f,root){[].forEach.call((root||document).querySelectorAll(s),f)}
 var mem={get:function(k,d){try{var v=localStorage.getItem("car."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("car."+k,JSON.stringify(v))}catch(e){}}};
 function nf(n,d){return Number(n).toLocaleString("en-US",{maximumFractionDigits:d||0}).replace(/,/g," ")}
 function getJSON(u,ms){return new Promise(function(ok,no){var x=new XMLHttpRequest();x.open("GET",u);x.timeout=ms||12000;x.onload=function(){try{x.status===200?ok(JSON.parse(x.responseText)):no(x.status)}catch(e){no(e)}};x.onerror=x.ontimeout=no;x.send()})}
+// A full-screen view hides the page behind it, so nothing there can be reached (this browser has no "inert")
+function cover(on){["main","dock","lens"].forEach(function(i){if($(i))$(i).style.visibility=on?"hidden":""})}
 function glyph(e,n){e.className="g g-"+n}
 var page="",calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -224,7 +226,7 @@ function wake(e){var s=$("stage");if(e&&e.type==="pointerdown")eat=s.classList.c
 var pk=0;function peek(){clearTimeout(pk);pk=setTimeout(function(){if(scene&&!$("stage").classList.contains("sad"))$("stage").classList.add("peek")},4000)}
 function sad(){clearTimeout(ytWait);$("stage").classList.add("sad");$("stage").classList.remove("idle")}
 function api(go){if(window.YT&&YT.Player)return go();window.onYouTubeIframeAPIReady=function(){if(scene)go()};if(api.on)return;api.on=true;var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=function(){api.on=false;t.remove();if(scene)sad()};document.head.appendChild(t)}
-function openScene(s){clearTimeout(ytShow);scene=s;hush();state="nature";$("stage").className="";$("stage").hidden=false;$("main").inert=$("dock").inert=true;document.body.style.overflow="hidden";
+function openScene(s){clearTimeout(ytShow);scene=s;hush();state="nature";$("stage").className="";$("stage").hidden=false;cover(true);document.body.style.overflow="hidden";
   $("sname").textContent=s[1];$("still").style.backgroundImage="url(media/scene/"+s[0]+".webp)";$("syt").href="https://m.youtube.com/watch?v="+s[2];glyph($("splay").firstChild,"pause");
   if(!endAt)arm();stageUI();paint();wake();clearTimeout(ytWait);ytWait=setTimeout(sad,25000);
   if(yt&&yt.loadVideoById){yt.loadVideoById({videoId:s[2],startSeconds:s[3]});loud();peek()}
@@ -234,7 +236,7 @@ function openScene(s){clearTimeout(ytShow);scene=s;hush();state="nature";$("stag
     onStateChange:function(e){if(!scene){e.target.stopVideo();return}var st=$("stage");if(e.data===1){clearTimeout(ytWait);clearTimeout(pk);st.classList.remove("sad","peek");clearTimeout(ytShow);ytShow=setTimeout(function(){if(scene)st.classList.add("on")},3600);loud();glyph($("splay").firstChild,"pause");$("splay").setAttribute("aria-label","Pause")}else if(e.data===2){clearTimeout(ytShow);st.classList.remove("on","peek");glyph($("splay").firstChild,"play");$("splay").setAttribute("aria-label","Play")}else if(e.data===0)e.target.seekTo(scene[3],true)}}})});
   // An advert may come first. Let taps reach it until the film itself runs.
   if(navigator.wakeLock&&!lock)navigator.wakeLock.request("screen").then(function(l){lock=l;l.onrelease=function(){lock=null}}).catch(function(){})}
-function closeScene(){if(!scene)return;scene=null;clearTimeout(pk);clearTimeout(ytShow);clearTimeout(idle);clearTimeout(ytWait);if(yt){try{yt.destroy()}catch(e){}yt=null}$("film").textContent="";if(state==="nature")state="off";endAt=0;$("stage").hidden=true;$("main").inert=$("dock").inert=false;document.body.style.overflow="";if(lock){lock.release();lock=null}paint()}
+function closeScene(){if(!scene)return;scene=null;clearTimeout(pk);clearTimeout(ytShow);clearTimeout(idle);clearTimeout(ytWait);if(yt){try{yt.destroy()}catch(e){}yt=null}$("film").textContent="";if(state==="nature")state="off";endAt=0;$("stage").hidden=true;cover(false);document.body.style.overflow="";if(lock){lock.release();lock=null}paint()}
 function leave(){if(canBack){canBack=false;history.back()}else location.replace("#relax")}
 function hop(d){var i=SC.indexOf(scene);location.replace("#relax/"+SC[(i+d+SC.length)%SC.length][0])}
 $("leave").onclick=leave;$("snext").onclick=function(){hop(1)};$("sprev").onclick=function(){hop(-1)};
@@ -256,16 +258,18 @@ addEventListener("scroll",function(){if(paced)return;paced=true;pace(1200,functi
 /* The night sky, full screen: a 4K photograph in layers. Sky and stars move, the mountains stand still, so there is no cut. */
 var nightOn=false,nIdle=0,nLock=null,nClock=mem.get("nclock",true),nReady=false;
 function nUI(){$("ntime").setAttribute("aria-pressed",nClock);$("night").classList.toggle("plain",!nClock)}
-function nWake(){var n=$("night");n.classList.remove("idle");clearTimeout(nIdle);nIdle=setTimeout(function(){n.classList.add("idle")},4000)}
-function openNight(){if(nightOn)return;nightOn=true;$("night").hidden=false;$("main").inert=$("dock").inert=true;document.body.style.overflow="hidden";nUI();nWake();
+var nEat=0;function nWake(e){var n=$("night");if(e&&e.type==="pointerdown")nEat=n.classList.contains("idle")?Date.now():0;n.classList.remove("idle");clearTimeout(nIdle);nIdle=setTimeout(function(){n.classList.add("idle")},4000)}
+function openNight(){if(nightOn)return;nightOn=true;$("night").hidden=false;cover(true);document.body.style.overflow="hidden";nUI();nWake();
   if(!nReady){var left=5;["sky","hills","stars1","stars2","stars3"].forEach(function(f){var i=new Image();i.onload=function(){if(!--left){nReady=true;$("night").classList.add("go");setTimeout(function(){if(nightOn)pace(3000,function(x){if(x<20&&nightOn)$("night").classList.add("lite")})},3000)}};i.src="media/night/"+f+".webp"})}
   var d=document.documentElement;if(d.requestFullscreen&&!document.fullscreenElement){var q=d.requestFullscreen();if(q&&q.catch)q.catch(function(){})}
   if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){if(nightOn)nLock=l;else l.release()}).catch(function(){})}
-function closeNight(){if(!nightOn)return;nightOn=false;clearTimeout(nIdle);$("night").hidden=true;$("main").inert=$("dock").inert=false;document.body.style.overflow="";if(nLock){nLock.release();nLock=null}
+function closeNight(){if(!nightOn)return;nightOn=false;clearTimeout(nIdle);$("night").hidden=true;cover(false);document.body.style.overflow="";if(nLock){nLock.release();nLock=null}
   if(document.fullscreenElement&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){})}}
 function leaveNight(){if(canBack){canBack=false;history.back()}else location.replace("#home")}
 $("nleave").onclick=leaveNight;$("ntime").onclick=function(){nClock=!nClock;mem.set("nclock",nClock);nUI()};
-["pointerdown","pointermove","keydown"].forEach(function(t){$("night").addEventListener(t,nWake)});
+["pointerdown","pointermove","keydown"].forEach(function(t){$("night").addEventListener(t,nWake,true)});
+// The first tap on the bare picture only brings the buttons back
+$("night").addEventListener("click",function(e){if(nEat&&Date.now()-nEat<1500){nEat=0;e.stopPropagation();e.preventDefault()}},true);
 
 /* Games: well-known games on official sites, all played with one finger. [name, how, address, cover] */
 [["Subway Surfers","Swipe to run","https://poki.com/en/g/subway-surfers","subway"],["Temple Run 2","Swipe to run","https://poki.com/en/g/temple-run-2","temple"],["Crossy Road","Tap and swipe","https://poki.com/en/g/crossy-road","crossy"],["Cut the Rope","Swipe the rope","https://www.crazygames.com/game/cut-the-rope","rope"],["Fruit Ninja","Swipe the fruit","https://poki.com/en/g/fruit-ninja","fruit"],["8 Ball Billiards","Drag and let go","https://www.crazygames.com/game/8-ball-billiards-classic","pool"],["Chess.com","Against the computer","https://www.chess.com/play/computer","chesscom"],["Ludo King","Tap the dice","https://www.crazygames.com/game/ludo-king","ludo"],["Penalty Shooters 2","Tap to shoot","https://poki.com/en/g/penalty-shooters-2","penalty"],["Solitaire","Drag the cards","https://www.solitr.com","solitaire"],["2048","Swipe","https://play2048.co","2048"],["Sudoku","Tap the numbers","https://sudoku.com","sudoku"]].forEach(function(g){var a=el("a","cover"),m=el("img");a.href=g[2];m.alt="";m.loading="lazy";m.src="media/games/"+g[3]+".webp";a.appendChild(m);a.appendChild(el("b","",g[0]));a.appendChild(el("span","",g[1]));$("covers").appendChild(a)});

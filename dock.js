@@ -40,10 +40,10 @@ function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
 function go(i,jump){if(i<0)return;cur=i;if(!mid.length||!W)measure();if(!W)return;to=mid[i];try{sessionStorage.setItem("car.dock",i)}catch(e){}if(pos===null||jump||calm){pos=to;vel=k=kv=0;draw()}else run()}
 function active(){for(var i=0;i<links.length;i++)if(links[i].hasAttribute("aria-current"))return i;return-1}
 function near(p){var b=0;mid.forEach(function(m,i){if(Math.abs(m-p)<Math.abs(mid[b]-p))b=i});return b}
-function open_(i){var a=links[i],h=a.getAttribute("href");if(h.charAt(0)==="#"&&!/^apps/.test(h)){location.hash=h;go(i);return}go(i);setTimeout(function(){location.href=a.href},calm?0:260)}
-dock.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;e.preventDefault();if(dock._skip){dock._skip=false;return}var i=links.indexOf(a);if(a.hasAttribute("aria-current")&&i===cur&&location.hash===a.getAttribute("href"))return;open_(i)});
+var leaving=0;function open_(i){clearTimeout(leaving);var a=links[i],h=a.getAttribute("href");if(h.charAt(0)==="#"&&!/^apps/.test(h)){location.hash=h;go(i);return}go(i);leaving=setTimeout(function(){location.href=a.href},calm?0:260)}
+dock.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;e.preventDefault();if(dock._skip){dock._skip=false;return}var i=links.indexOf(a);clearTimeout(leaving);if(a.hasAttribute("aria-current")&&i===cur&&location.hash===a.getAttribute("href"))return;open_(i)});
 dock.addEventListener("pointerdown",function(e){dock._skip=false;if(e.button)return;measure();drag=null;dock._d=[e.pointerId,tall?e.clientY:e.clientX]});
-addEventListener("pointermove",function(e){var d=dock._d;if(!d||d[0]!==e.pointerId)return;var p=tall?e.clientY:e.clientX;if(!drag&&Math.abs(p-d[1])>9){drag=true;run()}if(drag)to=Math.max(mid[0],Math.min(mid[mid.length-1],p-(tall?box.top:box.left)))});
+addEventListener("pointermove",function(e){var d=dock._d;if(!d||d[0]!==e.pointerId)return;var p=tall?e.clientY:e.clientX;if(!drag&&Math.abs(p-d[1])>14){drag=true;run()}if(drag)to=Math.max(mid[0],Math.min(mid[mid.length-1],p-(tall?box.top:box.left)))});
 function up(e){var d=dock._d;if(!d||d[0]!==e.pointerId)return;dock._d=null;if(!drag)return;drag=null;dock._skip=true;setTimeout(function(){dock._skip=false},80);if(e.type==="pointercancel"){go(Math.max(0,active()));return}var i=near(to);if(i===active())go(i);else open_(i)}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 dock.addEventListener("dragstart",function(e){e.preventDefault()});
