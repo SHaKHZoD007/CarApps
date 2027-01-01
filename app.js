@@ -36,7 +36,9 @@ function meteo(c){return getJSON("https://api.open-meteo.com/v1/forecast?latitud
     d:D.time.map(function(t,i){return[new Date(t*1000+off).toISOString().slice(0,10),D.weather_code[i],D.temperature_2m_max[i],D.temperature_2m_min[i],D.precipitation_probability_max[i],D.sunrise[i]*1000,D.sunset[i]*1000,D.uv_index_max[i]]}),
     h:H.time.map(function(t,i){return[t*1000,H.temperature_2m[i],H.weather_code[i],H.precipitation_probability[i]]}).filter(function(h){return h[0]>now}).slice(0,25)}})}
 function sym(s){s=s||"";return/thunder/.test(s)?95:/snow|sleet/.test(s)?73:/rain/.test(s)?63:/fog/.test(s)?45:/^cloudy/.test(s)?3:/partly/.test(s)?2:/fair/.test(s)?1:0}
-function metno(c){return getJSON("https://api.met.no/weatherapi/locationforecast/2.0/complete?lat="+c[1].toFixed(3)+"&lon="+c[2].toFixed(3)).then(function(j){var s=j.properties.timeseries,by={},n=s[0].data,x=n.instant.details,off=-new Date().getTimezoneOffset()*6e4;
+// How far a city's clock is from UTC, in ms. Without a zone: this device's own clock
+function tzOff(tz,t){if(tz)try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date(t)).forEach(function(p){o[p.type]=+p.value});return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-t)/9e5)*9e5}catch(e){}return-new Date(t).getTimezoneOffset()*6e4}
+function metno(c){return getJSON("https://api.met.no/weatherapi/locationforecast/2.0/complete?lat="+c[1].toFixed(3)+"&lon="+c[2].toFixed(3)).then(function(j){var s=j.properties.timeseries,by={},n=s[0].data,x=n.instant.details,off=tzOff(c[4],Date.now());
   function k(q){return sym((q.data.next_1_hours||q.data.next_6_hours||{summary:{}}).summary.symbol_code)}
   s.forEach(function(q){var l=new Date(new Date(q.time).getTime()+off).toISOString(),d=l.slice(0,10),i=q.data.instant.details,six=(q.data.next_6_hours||{}).details||{},b=by[d]=by[d]||[d,0,-99,99,null,null,null,null];b[2]=Math.max(b[2],i.air_temperature);b[3]=Math.min(b[3],i.air_temperature);if(six.air_temperature_max!=null&&+l.slice(11,13)<18){b[2]=Math.max(b[2],six.air_temperature_max);b[3]=Math.min(b[3],six.air_temperature_min)}if(i.ultraviolet_index_clear_sky!=null)b[7]=Math.max(b[7]||0,i.ultraviolet_index_clear_sky);if(/T1[0-7]/.test(l)||!b[1])b[1]=Math.max(b[1],k(q))});
   return{t:x.air_temperature,c:k(s[0]),feel:x.apparent_air_temperature,hum:x.relative_humidity,wind:x.wind_speed,dir:x.wind_from_direction,off:off,d:Object.keys(by).sort().slice(0,10).map(function(q){return by[q]}),h:s.slice(0,25).filter(function(q){return q.data.next_1_hours}).map(function(q){return[new Date(q.time).getTime(),q.data.instant.details.air_temperature,k(q),null]})}})}
@@ -57,9 +59,15 @@ function showWeather(w){var s=sky(w.c),ic=icon(w.c,Date.now()),d0=w.d[0];wx=w;co
 function facts(w){var d=w.d[0],box=$("facts"),W=["north","north-east","east","south-east","south","south-west","west","north-west"],a=w.aqi;box.textContent="";
   [["wind","Wind",w.wind!=null&&w.wind.toFixed(w.wind<10?1:0)+" m/s",w.dir!=null?"From the "+W[Math.round(w.dir/45)%8]:""],["umb","Chance of rain",d[4]!=null&&d[4]+"%","Today"],["hum","Humidity",w.hum!=null&&Math.round(w.hum)+"%",w.hum==null?"":w.hum<30?"Dry air":w.hum<65?"Comfortable":"Humid"],["air","Air quality",a!=null&&""+Math.round(a),a==null?"":a<51?"Good":a<101?"Moderate":a<151?"Bad for sensitive people":a<201?"Unhealthy":a<301?"Very unhealthy":"Dangerous"],["rise","Sunrise",d[5]!=null&&at(d[5],w.off),d[6]!=null?"Sunset "+at(d[6],w.off):""],["uv","UV index",d[7]!=null&&""+Math.round(d[7]),d[7]==null?"":d[7]<3?"Low":d[7]<6?"Medium, use sun cream":d[7]<8?"High":"Very high"]].forEach(function(f){if(!f[2])return;var e=el("div","fact"),t=el("span");t.appendChild(gl(f[0]));t.appendChild(document.createTextNode(f[1]));e.appendChild(t);e.appendChild(el("b","",f[2]));e.appendChild(el("small","",f[3]));box.appendChild(e)})}
 function noWeather(t){wx=null;code=-1;$("temp").textContent="";$("wt").textContent="–";$("wtext").textContent=$("wc").textContent=$("fcity").textContent=where();$("wr").textContent=place[3]||"";$("wcity").textContent=$("ws").textContent=t;$("whl").textContent="";glyph($("wicon"),dark(Date.now())?"moon":"sun");$("wi").className=$("wicon").className;["days","hours","fort","facts"].forEach(function(i){$(i).textContent=""});$("days").appendChild(el("small","",t));wall()}
-function weather(){var c=place,k="w14",old=mem.get(k,null);if(old&&old.p===c[1]+","+c[2]&&old.w&&old.w.d&&Date.now()-old.at<864e5)showWeather(old.w);else{old=null;noWeather("Loading weather")}
-  if(old&&Date.now()-old.at<12e5)return;
-  meteo(c).catch(function(){return metno(c)}).then(function(w){if(!w.d.length)throw 0;return air(c).then(function(a){w.aqi=a;mem.set(k,{at:Date.now(),p:c[1]+","+c[2],w:w});if(place===c)showWeather(w)})}).catch(function(){if(!old&&place===c)noWeather("No connection")})}
+// Saved weather: hours and days that are over are dropped, and the temperature of this hour is used
+function fresh(o){var w=o.w,now=Date.now(),day=new Date(now+w.off).toISOString().slice(0,10);if(now-o.at<36e5)return w;
+  var h=w.h.filter(function(x){return x[0]>now-36e5}),d=w.d.filter(function(x){return x[0]>=day});if(!h.length||!d.length)return null;
+  var n={};for(var k in w)n[k]=w[k];n.h=h;n.d=d;n.t=h[0][1];n.c=h[0][2];n.feel=n.hum=n.wind=n.aqi=null;return n}
+var trying=0,busy=0;
+function weather(){var c=place,k="w14",old=mem.get(k,null),w=null;if(old&&old.p===c[1]+","+c[2]&&old.w&&old.w.d&&old.w.h&&Date.now()-old.at<864e5)w=fresh(old);if(w)showWeather(w);else{old=null;noWeather("Loading weather")}
+  if(old&&Date.now()-old.at<12e5)return;var my=++trying;busy=my;
+  meteo(c).catch(function(){return metno(c)}).then(function(w){if(!w.d.length)throw 0;return air(c).then(function(a){w.aqi=a;mem.set(k,{at:Date.now(),p:c[1]+","+c[2],w:w});if(place===c)showWeather(w)})}).catch(function(){if(place!==c||my!==trying)return;if(!old)return noWeather("No connection");var m=Math.round((Date.now()-old.at)/6e4);$("whl").textContent="No connection. Weather from "+(m<60?m+" min":Math.round(m/60)+" h")+" ago"}).then(function(){if(busy===my)busy=0})}
+addEventListener("online",weather);
 function settle_(p){place=p;auto=false;mem.set("auto",false);mem.set("place",p);pick(false);weather();moved()}
 /* Where the car is. Asked for when the page opens and every 5 minutes, until a city is picked by hand.
    The name comes from this list, so the position goes only to the weather services. */
@@ -67,15 +75,15 @@ var TOWN=CITY.concat([["Kokand",40.53,70.94],["Margilan",40.47,71.72],["Chirchiq
 var auto=mem.get("auto",true),here=mem.get("here",null);if(!Array.isArray(here)||!isFinite(here[0]))here=null;
 function km(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
 function me(){return here||[place[1],place[2]]}
-function locate(bad){if(!navigator.geolocation){if(bad)bad(0);return}navigator.geolocation.getCurrentPosition(function(p){var a=+p.coords.latitude.toFixed(2),o=+p.coords.longitude.toFixed(2),t=TOWN.map(function(x){return[km(a,o,x[1],x[2]),x[0]]}).sort(function(x,y){return x[0]-y[0]})[0],first=!here;here=[a,o];mem.set("here",here);
+function locate(bad,now){if(!navigator.geolocation){if(bad)bad(0);return}navigator.geolocation.getCurrentPosition(function(p){var a=+p.coords.latitude.toFixed(2),o=+p.coords.longitude.toFixed(2),t=TOWN.map(function(x){return[km(a,o,x[1],x[2]),x[0]]}).sort(function(x,y){return x[0]-y[0]})[0],first=!here;here=[a,o];mem.set("here",here);
     if(auto&&(bad||first||place[3]!=="Your location"||km(a,o,place[1],place[2])>4)){place=[t[0]<30?t[1]:t[0]<90?"Near "+t[1]:"My location",a,o,"Your location"];mem.set("place",place);weather()}moved(bad);if(bad)pick(false)},
-  function(e){if(bad)bad(e.code)},{timeout:15000,maximumAge:bad?0:3e5})}
+  function(e){if(bad)bad(e.code)},{timeout:15000,maximumAge:bad||now?0:3e5})}
 // Choosing a place: cities of Uzbekistan, any city by name, or where the car is
 function pick(on){$("cpick").hidden=!on;$("v-weather").classList.toggle("choosing",on);$("cbtn").setAttribute("aria-expanded",on);if(on){$("cq").value="";cities(CITY);$("cmsg").textContent="";scrollTo(0,0)}}
 function cities(l){var b=$("clist");b.textContent="";l.forEach(function(c){var e=el("button","btn");e.type="button";e.appendChild(el("b","",c[0]));if(c[3])e.appendChild(el("small","",c[3]));e.setAttribute("aria-pressed",c[1]===place[1]&&c[2]===place[2]);e.onclick=function(){settle_(c)};b.appendChild(e)})}
 $("cbtn").onclick=function(){pick($("cpick").hidden)};
 var ask=0;function seek(){var q=$("cq").value.trim(),me=++ask;if(q.length<2){cities(CITY);$("cmsg").textContent="";return}$("cmsg").textContent="Searching";
-  getJSON("https://geocoding-api.open-meteo.com/v1/search?count=8&language="+(/[\u0400-\u04ff]/.test(q)?"ru":"en")+"&format=json&name="+encodeURIComponent(q)).then(function(j){if(me!==ask)return;var r=(j.results||[]).map(function(x){return[x.name,x.latitude,x.longitude,[x.admin1!==x.name?x.admin1:"",x.country].filter(Boolean).join(", ")]});cities(r);$("cmsg").textContent=r.length?"":"Nothing found. Check the spelling."}).catch(function(){if(me===ask)$("cmsg").textContent="No connection. Try again."})}
+  getJSON("https://geocoding-api.open-meteo.com/v1/search?count=8&language="+(/[\u0400-\u04ff]/.test(q)?"ru":"en")+"&format=json&name="+encodeURIComponent(q)).then(function(j){if(me!==ask)return;var r=(j.results||[]).map(function(x){return[x.name,x.latitude,x.longitude,[x.admin1!==x.name?x.admin1:"",x.country].filter(Boolean).join(", "),x.timezone]});cities(r);$("cmsg").textContent=r.length?"":"Nothing found. Check the spelling."}).catch(function(){if(me===ask)$("cmsg").textContent="No connection. Try again."})}
 var ct=0;$("cq").oninput=function(){clearTimeout(ct);ct=setTimeout(seek,350)};$("cfind").onsubmit=function(e){e.preventDefault();clearTimeout(ct);seek();$("cq").blur()};
 $("cme").onclick=function(){auto=true;mem.set("auto",true);$("cmsg").textContent="Finding where you are";locate(function(k){$("cmsg").textContent=k===1?"Location is blocked in this browser. Allow it in the browser settings, or pick a city.":"No location signal. Pick a city instead."})};
 weather();setInterval(weather,6e5);setInterval(function(){if(auto&&!document.hidden)locate()},3e5);setInterval(wall,3e5);
@@ -112,7 +120,7 @@ function setVol(v){vol=Math.max(0,Math.min(100,Math.round(v)));quiet=false;mem.s
 all(".vol input",function(i){i.oninput=function(){setVol(+i.value)}});
 all(".mute",function(b){b.onclick=function(){if(!vol&&!quiet)vol=40;else quiet=!quiet;loud();knobs()}});
 all(".sleep",function(b){b.onclick=function(){var T=[0,15,30,60,120];mins=T[(T.indexOf(mins)+1)%T.length];mem.set("mins3",mins);arm();loud();knobs()}});
-setInterval(function(){if(!endAt)return;if(!playing()&&!scene)return;if(Date.now()>=endAt){endAt=0;scene?leave():off();loud()}else{loud();knobs()}},1000);
+setInterval(function(){if(!endAt)return;if(!playing()&&!scene){if(Date.now()>=endAt){endAt=0;knobs()}return}if(Date.now()>=endAt){endAt=0;scene?leave():off();loud()}else{loud();knobs()}},1000);
 // The one now-playing control sits in the page that has a place for it, or floats while something plays.
 function seat(){var np=$("np"),home=page==="home"?$("slot-home"):page==="radio"?$("slot-radio"):document.body;if(np.parentNode!==home)home.appendChild(np);np.hidden=state==="nature"||(home===document.body&&state==="off");document.body.classList.toggle("floats",home===document.body&&!np.hidden)}
 function tune(s,list){if(scene)return;cur=s;if(list)queue=list;mem.set("station",s.slice(0,6));if(!playing()||!endAt)arm();state="load";loud();paint();clearTimeout(wait);wait=setTimeout(function(){if(state==="load")fail()},15000);au.src=s[2];var p=au.play();if(p&&p.catch)p.catch(function(e){if(e.name!=="AbortError"&&same(cur,s)&&state==="load")fail()});
@@ -152,15 +160,19 @@ function draw(){
   list.forEach(function(s,i){box.appendChild(row(s,i,list))});paint();
 }
 all("#tabs button",function(b){b.onclick=function(){tab=b.dataset.tab;hits=null;$("q").value="";$("qx").hidden=true;draw()}});
+// Places can also be typed in Russian
+var ru=null;try{ru=new Intl.DisplayNames(["ru"],{type:"region"})}catch(e){}
+var RUS={tashkent:"ташкент",samarkand:"самарканд",moscow:"москва",petersburg:"петербург",istanbul:"стамбул",ankara:"анкара",almaty:"алматы",astana:"астана",bishkek:"бишкек",dushanbe:"душанбе",baku:"баку","bakı":"баку",tbilisi:"тбилиси",kyiv:"киев",minsk:"минск",kazan:"казань",paris:"париж",london:"лондон",berlin:"берлин",dubai:"дубай",jazz:"джаз",rock:"рок",news:"новости",pop:"поп",classic:"классика",dance:"танцевальная"};
+function rus(s,t){var o="";if(ru&&/^[A-Z]{2}$/.test(s[5]||""))try{o=ru.of(s[5])}catch(e){}for(var k in RUS)if(t.indexOf(k)>-1)o+=" "+RUS[k];return" "+o.toLowerCase()}
 function search(){var raw=$("q").value.trim().toLowerCase(),w=raw.split(/\s+/);$("qx").hidden=!raw;if(!raw){hits=null;return draw()}
-  var pool=PICK.concat(world||[]),seen={};hits=pool.filter(function(s){if(seen[s[2]])return false;var t=(s[0]+" "+s[1]+" "+(s[5]?country(s[5]):"")).toLowerCase();if(!w.every(function(x){return t.indexOf(x)>-1}))return false;return seen[s[2]]=true}).slice(0,60);draw()}
+  var pool=PICK.concat(world||[]),seen={};hits=pool.filter(function(s){if(seen[s[2]])return false;var t=(s[0]+" "+s[1]+" "+(s[5]?country(s[5]):"")).toLowerCase();if(/[\u0400-\u04ff]/.test(raw))t+=rus(s,t);if(!w.every(function(x){return t.indexOf(x)>-1}))return false;return seen[s[2]]=true}).slice(0,60);draw()}
 var typing=0;$("q").oninput=function(){clearTimeout(typing);typing=setTimeout(search,180)};
 $("find").onsubmit=function(e){e.preventDefault();search();$("q").blur()};
 $("qx").onclick=function(){$("q").value="";search()};
 var JUMP=[["Uzbekistan","UZ",41.3,69.3,3.9],["Russia","RU",58,60,2.1],["Kazakhstan","KZ",48,67,3],["Turkey","TR",39,35,4],["Europe","EU",49,12,3]];
 JUMP.forEach(function(j){var b=el("button","",j[0]);b.type="button";b.dataset.c=j[1];b.onclick=function(){go(j)};$("jump").appendChild(b)});
 // The first button brings the globe back to the car
-var mine=el("button","me");mine.type="button";mine.appendChild(gl("locate"));mine.appendChild(el("span","","Where I am"));mine.onclick=function(){touched=true;wantMe=me().join();home_();locate()};$("jump").insertBefore(mine,$("jump").firstChild);
+var mine=el("button","me");mine.type="button";mine.appendChild(gl("locate"));mine.appendChild(el("span","","Where I am"));mine.onclick=function(){touched=true;wantMe=me().join();home_();locate(null,true)};$("jump").insertBefore(mine,$("jump").firstChild);
 function home_(){var m=me(),n=null,d=1e9;places.forEach(function(p){var x=km(m[0],m[1],p.lat,p.lon);if(x<d){d=x;n=p}});go(["",n&&n.list[0][5]||"UZ",m[0],m[1],4.6]);$("jump").scrollTo({left:0})}
 function spotme(){var m=me();return{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[m[1],m[0]]}}}
 // The position has changed: move the blue dot, and the globe too if it was not touched yet
@@ -222,18 +234,18 @@ var SC=[["fire","Fireplace","1XVpodib2gA",40],["window","Rain on the window","aw
 SC.forEach(function(s){var a=el("a","scene"),m=el("img");a.href="#relax/"+s[0];m.alt="";m.loading="lazy";m.src="media/scene/"+s[0]+".webp";a.appendChild(m);a.appendChild(el("span","",s[1]));a.appendChild(el("i","g"));$("scenes").appendChild(a)});
 var yt=null,ytWait=0,ytShow=0,showClock=mem.get("sclock",false),idle=0,lock=null,canBack=false,eat=0;
 function stageUI(){$("sclock").setAttribute("aria-pressed",showClock);$("bigclock").hidden=!showClock;knobs()}
-function wake(e){var s=$("stage");if(e&&e.type==="pointerdown")eat=s.classList.contains("idle")?Date.now():0;s.classList.remove("idle");clearTimeout(idle);idle=setTimeout(function(){if(!s.classList.contains("sad"))s.classList.add("idle")},5000)}
+function wake(e){var s=$("stage");if(e&&e.type==="pointerdown")eat=s.classList.contains("idle")?Date.now():0;s.classList.remove("idle");clearTimeout(idle);idle=setTimeout(function(){if(s.classList.contains("on"))s.classList.add("idle")},5000)}
 var pk=0;function peek(){clearTimeout(pk);pk=setTimeout(function(){if(scene&&!$("stage").classList.contains("sad"))$("stage").classList.add("peek")},4000)}
 function sad(){clearTimeout(ytWait);$("stage").classList.add("sad");$("stage").classList.remove("idle")}
 function api(go){if(window.YT&&YT.Player)return go();window.onYouTubeIframeAPIReady=function(){if(scene)go()};if(api.on)return;api.on=true;var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=function(){api.on=false;t.remove();if(scene)sad()};document.head.appendChild(t)}
-function openScene(s){clearTimeout(ytShow);scene=s;hush();state="nature";$("stage").className="";$("stage").hidden=false;cover(true);document.body.style.overflow="hidden";
+function openScene(s){var on=!!scene||playing();clearTimeout(ytShow);scene=s;hush();state="nature";$("stage").className="";$("stage").hidden=false;cover(true);document.body.style.overflow="hidden";
   $("sname").textContent=s[1];$("still").style.backgroundImage="url(media/scene/"+s[0]+".webp)";$("syt").href="https://m.youtube.com/watch?v="+s[2];glyph($("splay").firstChild,"pause");
-  if(!endAt)arm();stageUI();paint();wake();clearTimeout(ytWait);ytWait=setTimeout(sad,25000);
+  if(!on||!endAt)arm();stageUI();paint();wake();clearTimeout(ytWait);ytWait=setTimeout(sad,25000);
   if(yt&&yt.loadVideoById){yt.loadVideoById({videoId:s[2],startSeconds:s[3]});loud();peek()}
   else api(function(){if(yt||!scene)return;var d=el("div");$("film").appendChild(d);yt=new YT.Player(d,{width:"100%",height:"100%",videoId:scene[2],playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,iv_load_policy:3,start:scene[3]},events:{
     onReady:function(e){if(!scene)return;if(e.target.getVideoData&&e.target.getVideoData().video_id!==scene[2])e.target.loadVideoById({videoId:scene[2],startSeconds:scene[3]});loud();e.target.playVideo();peek()},
     onError:function(){if(scene)sad()},
-    onStateChange:function(e){if(!scene){e.target.stopVideo();return}var st=$("stage");if(e.data===1){clearTimeout(ytWait);clearTimeout(pk);st.classList.remove("sad","peek");clearTimeout(ytShow);ytShow=setTimeout(function(){if(scene)st.classList.add("on")},3600);loud();glyph($("splay").firstChild,"pause");$("splay").setAttribute("aria-label","Pause")}else if(e.data===2){clearTimeout(ytShow);st.classList.remove("on","peek");glyph($("splay").firstChild,"play");$("splay").setAttribute("aria-label","Play")}else if(e.data===0)e.target.seekTo(scene[3],true)}}})});
+    onStateChange:function(e){if(!scene){e.target.stopVideo();return}var st=$("stage");if(e.data===1){clearTimeout(ytWait);clearTimeout(pk);st.classList.remove("sad","peek");clearTimeout(ytShow);ytShow=setTimeout(function(){if(scene){st.classList.add("on");wake()}},3600);loud();glyph($("splay").firstChild,"pause");$("splay").setAttribute("aria-label","Pause")}else if(e.data===2){clearTimeout(ytShow);st.classList.remove("on","peek");glyph($("splay").firstChild,"play");$("splay").setAttribute("aria-label","Play")}else if(e.data===0)e.target.seekTo(scene[3],true)}}})});
   // An advert may come first. Let taps reach it until the film itself runs.
   if(navigator.wakeLock&&!lock)navigator.wakeLock.request("screen").then(function(l){lock=l;l.onrelease=function(){lock=null}}).catch(function(){})}
 function closeScene(){if(!scene)return;scene=null;clearTimeout(pk);clearTimeout(ytShow);clearTimeout(idle);clearTimeout(ytWait);if(yt){try{yt.destroy()}catch(e){}yt=null}$("film").textContent="";if(state==="nature")state="off";endAt=0;$("stage").hidden=true;cover(false);document.body.style.overflow="";if(lock){lock.release();lock=null}paint()}
@@ -280,7 +292,7 @@ var V=["home","radio","relax","films","games","weather"],TITLE={home:"Car screen
 var was=-1;function turn(h){var i=V.indexOf(h),e=$("v-"+h),d=i>was?1:-1,row=innerWidth<900;if(was>=0&&!calm){e.classList.remove("in");void e.offsetWidth;e.style.setProperty(row?"--dx":"--dy",d*(row?innerWidth*.5:innerHeight*.28)+"px");e.style.setProperty(row?"--dy":"--dx","0px");e.classList.add("in")}was=i;if(window.Dock)Dock.sync()}
 function route(){var h=location.hash.slice(1)||"home",m=/^relax\/(\w+)$/.exec(h),s=m&&SC.filter(function(x){return x[0]===m[1]})[0];
   var nt=h==="night";if(m)h="relax";if(V.indexOf(h)<0)h="home";document.body.className=document.body.className.replace(/\bon-\w+/g,"").trim()+" on-"+h;
-  if(page!==h){page=h;V.forEach(function(v){$("v-"+v).hidden=v!==h});all("#dock a",function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});scrollTo(0,0);document.title=TITLE[h];turn(h);pick(false);if(h==="radio"){loadWorld();draw()}}
+  if(page!==h){page=h;V.forEach(function(v){$("v-"+v).hidden=v!==h});all("#dock a",function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});scrollTo(0,0);document.title=TITLE[h];turn(h);pick(false);if(h==="radio"){loadWorld();draw()}if(!wx&&!busy&&(h==="weather"||h==="home"))weather()}
   if(s){if(scene!==s)openScene(s)}else closeScene();if(nt)openNight();else closeNight();
   if(h==="radio"&&earth)earth.resize();seat()}
 all(".page",function(p){p.addEventListener("animationend",function(e){if(e.target===p)p.classList.remove("in")})});

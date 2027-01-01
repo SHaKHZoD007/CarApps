@@ -439,12 +439,12 @@ h1{font-size:36px;font-weight:700}
 #night.lite .sky i{animation:none!important;opacity:.7}
 @media(max-width:899px){#dock{background:rgba(16,20,34,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}}
 /* The floating player is one slim row: play, name, previous, next, volume */
-body>.np{flex-wrap:nowrap;width:620px;padding:10px 12px 10px 14px}
-body>.np .knobs{flex:0 0 220px;margin:0}body>.np .sleep,body>.np #heart{display:none}
+body>.np{flex-wrap:nowrap;width:auto;min-width:620px;padding:10px 12px 10px 14px}
+body>.np .knobs{flex:0 0 auto;margin:0}body>.np .vol{width:220px;flex:none}body>.np .sleep,body>.np #heart{display:none}body>.np .sleep.set{display:flex;min-width:0}
 .floats .page.scroll{padding-bottom:130px}
 #slot-home .np{column-gap:8px}#slot-home .np .rnd.flat{width:48px}
 .now{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 30px rgba(0,0,0,.6)}
-@media(max-width:899px){body>.np{width:auto}.floats .page.scroll{padding-bottom:190px}}
+@media(max-width:899px){body>.np{width:auto;min-width:0}.floats .page.scroll{padding-bottom:190px}}
 @media(max-width:600px){body>.np .knobs{display:none}}
 /* A slow computer gets plain panels instead of live glass */
 .slow .panel,.slow #slot-home,.slow .dock,.slow body>.np,.slow .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(24,30,50,.84)!important}
