@@ -1,4 +1,5 @@
 """Refresh the direct F-Droid APK links in apk.js."""
+import hashlib
 import json
 import re
 import sys
@@ -48,4 +49,8 @@ missing = [a for a in ids if a not in links]
 if missing:
     sys.exit(f"No link for: {missing}")
 open("apk.js", "w").write("var APK=" + json.dumps({a: links[a] for a in ids}, indent=1) + ";\n")
+# A new address for the changed file, so browsers never mix old and new files
+stamp = hashlib.sha1(open("apk.js", "rb").read()).hexdigest()[:8]
+html = re.sub(r'src="apk\.js(\?v=\w+)?"', f'src="apk.js?v={stamp}"', html)
+open("apps.html", "w", encoding="utf-8").write(html)
 print(len(ids), "links ready")
