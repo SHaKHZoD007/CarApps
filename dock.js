@@ -9,7 +9,7 @@ links.forEach(function(a){var b=el("span","a"+(a.classList.contains("last")?" la
 view.appendChild(copy);lens.appendChild(view);lens.appendChild(rim);dock.parentNode.insertBefore(lens,dock.nextSibling);
 // The bend: a picture whose red and green say how far each point is pushed. Flat in the middle, strong at the rim.
 var N=200,cv=el("canvas"),cx=cv.getContext("2d");cv.width=cv.height=N;
-(function(){var d=cx.createImageData(N,N),x,y,i,u,v,q,r=.5;for(y=0;y<N;y++)for(x=0;x<N;x++){u=(x+.5)/N*2-1;v=(y+.5)/N*2-1;
+(function(){var d=cx.createImageData(N,N),x,y,i,u,v,q,r=.3;for(y=0;y<N;y++)for(x=0;x<N;x++){u=(x+.5)/N*2-1;v=(y+.5)/N*2-1;
   var ax=Math.max(Math.abs(u)-(1-r*2),0)/(r*2),ay=Math.max(Math.abs(v)-(1-r*2),0)/(r*2),e=Math.min(1,Math.sqrt(ax*ax+ay*ay));q=e*e*(3-2*e);q*=e;i=(y*N+x)*4;
   d.data[i]=128-127*q*(u<0?-1:1)*(ax/(e||1));d.data[i+1]=128-127*q*(v<0?-1:1)*(ay/(e||1));d.data[i+2]=128;d.data[i+3]=255}cx.putImageData(d,0,0)})();
 var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.style.position="absolute";svg.setAttribute("aria-hidden","true");
@@ -21,15 +21,17 @@ function measure(){box=dock.getBoundingClientRect();tall=box.height>box.width;mi
   lens.style.width=W+"px";lens.style.height=H+"px";copy.style.width=box.width+"px";copy.style.height=box.height+"px";
   [F,im].forEach(function(n){n.setAttribute("width",W);n.setAttribute("height",H)})}
 function draw(){
-  var s=Math.min(1,Math.abs(vel)/1700),along=1+.2*k+.34*s,across=1+.17*k-.06*s,sx=tall?across:along,sy=tall?along:across,mag=1+.15*k;
-  var cxp=tall?box.width/2:pos,cyp=tall?pos:box.height/2;
+  var s=Math.min(1,Math.abs(vel)/1700),along=1+.2*k+.34*s,across=1+.17*k-.06*s,sx=tall?across:along,sy=tall?along:across,mag=1+.1*k,P=3;
+  // It stays inside the menu: never wider than it and never past its ends
+  sx=Math.min(sx,(box.width-2*P)/W);sy=Math.min(sy,(box.height-2*P)/H);
+  var cxp=Math.max(P+W*sx/2,Math.min(box.width-P-W*sx/2,tall?box.width/2:pos)),cyp=Math.max(P+H*sy/2,Math.min(box.height-P-H*sy/2,tall?pos:box.height/2));
   lens.style.transform="translate("+(box.left+cxp-W/2)+"px,"+(box.top+cyp-H/2)+"px) scale("+sx+","+sy+")";
   // The copy of the menu stays in place and unstretched; only the magnifying is added
   copy.style.transform="translate("+W/2+"px,"+H/2+"px) scale("+mag/sx+","+mag/sy+") translate("+-cxp+"px,"+-cyp+"px)";
   lens.style.setProperty("--k",k.toFixed(3));
-  if(k>.03){dm.setAttribute("scale",(k*W*.3).toFixed(1));if(!view.style.filter)view.style.filter="url(#warp)"}else if(view.style.filter)view.style.filter="";
-  // Cut the real icons out where the lens lies, in the lens's own round shape
-  var rx=W*sx*.53,ry=H*sy*.53;links.forEach(function(a,i){var off=pos-mid[i],m="";if(Math.abs(off)<(tall?ry+H/2:rx+W/2))m="radial-gradient("+rx+"px "+ry+"px at "+(tall?W/2:W/2+off)+"px "+(tall?H/2+off:H/2)+"px,transparent 97%,#000 100%)";if(a._m!==m){a._m=m;a.style.webkitMaskImage=a.style.maskImage=m}})}
+  if(k>.03){dm.setAttribute("scale",(k*W*.17).toFixed(1));if(!view.style.filter)view.style.filter="url(#warp)"}else if(view.style.filter)view.style.filter="";
+  // Cut the real icons out where the lens lies
+  var c0=tall?cyp:cxp,half=(tall?H*sy:W*sx)/2,L=tall?H:W;links.forEach(function(a,i){var A=Math.round(c0-half-mid[i]+L/2),B=Math.round(c0+half-mid[i]+L/2),m="";if(B>-6&&A<L+6)m="linear-gradient("+(tall?"180deg":"90deg")+",#000 "+A+"px,transparent "+A+"px,transparent "+B+"px,#000 "+B+"px)";if(a._m!==m){a._m=m;a.style.webkitMaskImage=a.style.maskImage=m}})}
 function step(t){var dt=Math.min(.5,Math.max(.001,(t-last)/1000)),m=Math.ceil(dt/.008);last=t; // real time in small steps, also on a slow screen
   for(var n=0;n<m;n++){var h=dt/m,f=(to-pos)*(drag?900:190)-vel*(drag?52:21);vel+=f*h;pos+=vel*h;var kt=drag?1:Math.min(1,Math.abs(to-pos)/26);kv+=((kt-k)*420-kv*31)*h;k=Math.max(0,Math.min(1.15,k+kv*h))}
   if(!drag&&Math.abs(to-pos)<.2&&Math.abs(vel)<4&&k<.01){pos=to;vel=k=kv=0;draw();raf=0;return}
